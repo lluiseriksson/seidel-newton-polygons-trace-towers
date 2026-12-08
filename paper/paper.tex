@@ -49,7 +49,7 @@ Let $A \in \C^{N \times N}$ be a Hermitian shifted Seidel matrix with diagonal $
 
 First (Theorem~\ref{thm:newton}), we reveal a sharp dichotomy between \emph{mod-$\pi$ symmetry} ($\mu_2, \mu_4$) and \emph{mod-$\pi$ antisymmetry} ($\mu_p$, $p \ge 3$ odd prime). For $\mu_2$ ($\pi = 2$) and $\mu_4$ ($\pi = 1 - i$), a palindromic walk-reversal involution proves $\pi \mid \mathbf{1}^T B^r \mathbf{1}$ for all $r \ge 1$, yielding exact lower Newton polygons with uniform slope $1$ ($\mu_2$) and $1/2$ ($\mu_4$) for even $N$, and a unique $2$-adic unit root $\lambda_0$ ($\lambda_0 \equiv N \pmod 4$ in the real case) plus $N - 1$ non-units for odd $N$. In contrast, for every odd prime $p \ge 3$ ($\pi = 1 - \zeta_p$, $\pi_+ = \pi\bar\pi \in \Z[\zeta_p]^+$), antisymmetry $B^T \equiv -B \pmod{\pi}$ breaks $\pi$-divisibility at walk length $r = 2$, yielding $v_{\pi_+}(e_j(A)) \ge \lceil(j-1)/2\rceil$ for all $N$ and $j \ge 1$; when $p \mid N$, every root satisfies $v_{\pi_+}(\lambda) \ge 1/3$ and the total valuation defect below $1/2$ obeys the sharp bound $\sum_{v_{\pi_+}(\lambda) < 1/2}(\frac{1}{2} - v_{\pi_+}(\lambda)) \le \frac{1}{2}$ (so at most three roots can attain the minimum slope $1/3$, sharp for Eisenstein matrices via $x^3 - 3x^2 + 3$, while all remaining roots have slope strictly $> 1/3$).
 
-Second (Theorem~\ref{thm:rigidity}), these Newton polygons strictly strengthen Neumann's theorem and the elementary codimension-$1$ argument $\ker(\mu I - A) \cap \mathbf{1}^\perp$ down to multiplicity $\ell = 1$: if a totally real algebraic integer $\mu > 2$ has $u_2(Q_\mu) \ge 2$ roots in $\overline{\Q}_2$ of valuation $< 1$ (e.g.\ $\mu = 2 + \sqrt{2}$, which passes the classical mod-$2$ test), then $N_{1/(\mu-1)}(d) \le d$ for \emph{every} $d \ge 1$; if $u_2(Q_\mu) = 1$, then $N_{1/(\mu-1)}(d) \le d$ for all odd $d$ and all even $d$ with $\lambda_0 \not\equiv d + 1 \pmod 4$. In particular, for every even reciprocal angle $\alpha = 1/(2k)$, $\det((2k+1)I_N - A)$ is odd for even $N$ and $\equiv 2 \pmod 4$ for $N \equiv 2k+3 \pmod 4$, proving $N_{1/(2k)}(d) \le d$ for all $d \not\equiv 2k \pmod 4$ ($75\%$ of all dimensions). Analogous $\C^d$ rigidity bounds follow for $\mu_4$ and $\mu_3$.
+Second (Theorem~\ref{thm:rigidity}), these Newton polygons strictly refine the elementary codimension-$1$ bound $N_\alpha(d) \le d + 1$ (from $\ker(\mu I - A) \cap \mathbf{1}^\perp$) down to multiplicity $\ell = 1$: if a totally real algebraic integer $\mu > 2$ has $u_2(Q_\mu) \ge 2$ roots in $\overline{\Q}_2$ of valuation $< 1$ (e.g.\ $\mu = 2 + \sqrt{2}$, which passes the classical mod-$2$ test), then $N_{1/(\mu-1)}(d) \le d$ for \emph{every} $d \ge 1$; if $u_2(Q_\mu) = 1$, then $N_{1/(\mu-1)}(d) \le d$ for all odd $d$ and all even $d$ with $\lambda_0 \not\equiv d + 1 \pmod 4$. In particular, for every even reciprocal angle $\alpha = 1/(2k)$, $\det((2k+1)I_N - A)$ is odd for even $N$ and $\equiv 2 \pmod 4$ for $N \equiv 2k+3 \pmod 4$, proving $N_{1/(2k)}(d) \le d$ for all $d \not\equiv 2k \pmod 4$ ($75\%$ of all dimensions). Analogous $\C^d$ rigidity bounds follow for $\mu_4$ and $\mu_3$.
 
 Third (Theorem~\ref{thm:real-tower}), we determine the exact universal divisor $g_{\mathrm{odd}}(k)$ and $g_{\mathrm{even}}(k)$ of $\Tr(A^k) - N^k$ over all real shifted Seidel matrices for \emph{every} $k \ge 3$:
 \[
@@ -235,7 +235,7 @@ Let $\mu > 2$ be a totally real algebraic integer with minimal polynomial $Q_\mu
   Let $N_\alpha^{\mu_q}(d)$ denote the maximum number of complex equiangular lines in $\C^d$ at angle $\alpha$ realizable by a matrix in $\mathcal{S}_N(\mu_q)$.
   \begin{enumerate}
     \item Over $\mu_4$: if $u_2^{(1/2)}(Q_\mu) \ge 2$, then $N_\alpha^{\mu_4}(d) \le d$ for all $d \ge 1$; if $u_2^{(1/2)}(Q_\mu) = 1$, then $N_\alpha^{\mu_4}(d) \le d$ for every odd $d$.
-    \item Over $\mu_3$: define the $3$-adic Newton defect $\delta_3(Q_\mu) \coloneqq \sum_{\beta :\, v_3(\beta) < 1/2} (\frac{1}{2} - v_3(\beta))$. If $\delta_3(Q_\mu) > 1/2$ (or if any root of $Q_\mu$ has $v_3(\beta) < 1/3$ when $3 \mid N$ and $u_3^{(1/2)}(Q_\mu) \ge 2$), then $N_\alpha^{\mu_3}(d) \le d$ for all $d \ge 1$. If $\delta_3(Q_\mu) \in (1/4, 1/2]$ and $u_3^{(1/2)}(Q_\mu) \ge 2$, then no $3 \nmid N$ realization exists (so $N_\alpha^{\mu_3}(d) \le d$ whenever $d \not\equiv 2 \pmod 3$, and any $N > d$ with $3 \mid N$ has multiplicity $\ell = 1$).
+    \item Over $\mu_3$: define the $3$-adic Newton defect $\delta_3(Q_\mu) \coloneqq \sum_{\beta :\, v_3(\beta) < 1/2} (\frac{1}{2} - v_3(\beta))$. If $u_3^{(1/2)}(Q_\mu) \ge 2$ and either $\delta_3(Q_\mu) > 1/2$ or $Q_\mu$ has a root with $v_3(\beta) < 1/3$, then $N_\alpha^{\mu_3}(d) \le d$ for all $d \ge 1$. If $u_3^{(1/2)}(Q_\mu) \ge 2$ and $\delta_3(Q_\mu) \in (1/4, 1/2]$, then no $3 \nmid N$ realization exists (so $N_\alpha^{\mu_3}(d) \le d$ whenever $d \not\equiv 2 \pmod 3$, and any $N > d$ with $3 \mid N$ has multiplicity $\ell = 1$).
   \end{enumerate}
 \end{enumerate}
 \end{theorem}
@@ -293,7 +293,10 @@ For \emph{every} integer $k \ge 3$:
   and the bit $|E(G_M)| \bmod 2$ is invariant under Seidel switching $A \mapsto DAD$ ($D = \mathrm{diag}(\pm 1)$).
   \item \textbf{Infinite even-$N$ power-of-$2$ locked-parity law and exact Newton bridge:} For every even $N = 2m \ge 2$, every $A = J_N - 2M \in \mathcal{S}_N(\mu_2)$, and \emph{every} $a \ge 2$, writing $\tilde{e}_j \coloneqq e_j(A)/2^j \in \Z$, $S_2^{\deg} \coloneqq \sum_{i=1}^N d_i^2$, and $W \coloneqq \sum_{\{u,v\} \in E} d_u d_v$,
   \begin{equation}\label{eq:even-lock}
-    \frac{\Tr(A^{2^a}) - N^{2^a}}{2^{2^a + 2}} \;\equiv\; \frac{\Tr(A^4) - N^4}{64} \;=\; m\tilde{e}_3 - \tilde{e}_4 \;\equiv\; -m^2|E| + (m+1)\tfrac{S_2^{\deg}}{2} + \tbinom{|E|}{2} - W \pmod 2.
+  \begin{aligned}
+    \frac{\Tr(A^{2^a}) - N^{2^a}}{2^{2^a + 2}} &\;\equiv\; \frac{\Tr(A^4) - N^4}{64} \;=\; m\tilde{e}_3 - \tilde{e}_4 \\
+    &\;\equiv\; -m^2|E| + (m+1)\frac{S_2^{\deg}}{2} + \binom{|E|}{2} - W \pmod 2.
+  \end{aligned}
   \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -523,8 +526,8 @@ Table~\ref{tab:summary} summarizes the unified $p$-adic Newton polygons and trac
 Family & Ring / Prime $\pi$ & $B \bmod \pi$ & Newton Polygon ($p_q \mid N$) & Newton Polygon ($p_q \nmid N$) & Trace Valuation $v_{p_q}(\Tr(A^k)-N^k)$ ($k \ge 3$) \\
 \midrule
 Real $\mu_2$ & $\Z$, $\pi = 2$ & Symm.\ ($\F_2$) & All $N$ roots: $v_2 \ge 1$ & $1$ unit ($\equiv N \bmod 4$); $N{-}1$: $v_2 \ge 1$ & Even: $k + 2\cdot\mathbf{1}_{k=2^a}$; Odd: $2 + v_2(k)$ (exact $\forall k$) \\
-Gaussian $\mu_4$ & $\Z[i]$, $\pi = 1-i$ & Symm.\ ($\F_2$) & All $N$ roots: $v_2 \ge 1/2$ & $1$ unit; $N{-}1$: $v_2 \ge 1/2$ & Even: $\lfloor k/2\rfloor{+}1{+}\mathbf{1}_{k=2^a}$; Odd: $1$ / $3$ ($k{=}4$) / $2{+}v_2(k)$ \\
-Eisenstein $\mu_3$ & $\Z[\omega]$, $\pi = 1-\omega$ & Antisymm.\ ($\F_3$) & $v_3 \ge 1/3$, defect $\le 1/2$ & $1$ unit; $N{-}1$: $v_3 \ge 1/2$ & $3\mid N$: $\lfloor k/3\rfloor{+}1$; $3\nmid N$: $1 + v_3(k)$ (exact $\forall k$) \\
+Gaussian $\mu_4$ & $\Z[i]$, $\pi = 1-i$ & Symm.\ ($\F_2$) & All $N$ roots: $v_2 \ge 1/2$ & $1$ unit; $N{-}1$: $v_2 \ge 1/2$ & Even: $\ge \lfloor k/2\rfloor{+}1{+}\mathbf{1}_{k=2^a}$; Odd: $\ge 1$ / $3$ ($k{=}4$) / $2{+}v_2(k)$ \\
+Eisenstein $\mu_3$ & $\Z[\omega]$, $\pi = 1-\omega$ & Antisymm.\ ($\F_3$) & $v_3 \ge 1/3$, defect $\le 1/2$ & $1$ unit; $N{-}1$: $v_3 \ge 1/2$ & $3\mid N$: $\ge \lfloor k/3\rfloor{+}1$; $3\nmid N$: $= 1 + v_3(k)$ (exact $\forall k$) \\
 Cyclotomic $\mu_p$ & $\Z[\zeta_p]$, $\pi = 1-\zeta_p$ & Antisymm.\ ($\F_p$) & $v_{\pi_+} \ge 1/3$, defect $\le 1/2$ & $1$ unit; $N{-}1$: $v_{\pi_+} \ge 1/2$ & $v_{\pi_+}(e_j(A)) \ge \lceil(j-1)/2\rceil$ ($\forall N, j$) \\
 \bottomrule
 \end{tabular}}
