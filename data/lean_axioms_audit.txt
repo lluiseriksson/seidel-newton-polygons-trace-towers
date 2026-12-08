@@ -1,0 +1,36 @@
+'SeidelNewton.walk_parity_universal' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.path_span_diff_subcritical' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.path_span_diff_critical_mod4' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.even_sum_equiv_diff_mod4' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.gaussian_even_newton_bound' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.cyclotomic_odd_prime_newton_slope' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.cyclotomic_newton_defect_le_half' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.cyclotomic_slope_one_third_at_most_three' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.eisenstein_trace_floor_bound' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.real_2adic_rigidity_mod4' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.alpha_even_inv_75pct_exclusion' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.sqrt2_plus_2_passes_mod2_fails_newton2' does not depend on any axioms
+'SeidelNewton.newton_seidel_s3_s4' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.even_n_quartic_exact_div64' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.odd_n_newton_locks_s3_s4' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.odd_n_edge_parity_switching_invariant' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.pow2_v2_le' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.pow2_ge_add_one' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.pow2_ge_add_five' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.odd_n_remainder_vanishes_threshold' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.lte_z2_higher_terms_strict' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.gaussian_odd_crossover' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.witt_pow2_ge_exp' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.real_odd_witness_k3_k5_mod8' does not depend on any axioms
+'SeidelNewton.three_pow_odd_plus_one_mod8' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.real_odd_witness_all_odd_k' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.real_even_pow2_witness_a4_k3' does not depend on any axioms
+'SeidelNewton.cycle_union_mod_p_cancellation' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.eisenstein_n4_hensel_witness' does not depend on any axioms
+'SeidelNewton.eisenstein_n3_slope_third_witness' does not depend on any axioms
+'SeidelNewton.gaussian_n3_witness_factorization' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.d5_d6_n8_cs_and_higher_ell' does not depend on any axioms
+'SeidelNewton.d5_d6_n8_deriv_disc_lower' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.d5_d6_n8_unique_mod24_survivor_killed' depends on axioms: [propext, Quot.sound]
+'SeidelNewton.d5_d6_n8_other_two_cands_killed' does not depend on any axioms
+'SeidelNewton.d7_d14_n19_quartic_kill' does not depend on any axioms

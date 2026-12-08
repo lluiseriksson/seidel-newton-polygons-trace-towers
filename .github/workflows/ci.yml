@@ -1,0 +1,35 @@
+name: Verify Exact Z/Q/Cyclotomic Python & Lean 4.36.0
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run zero-float AST-audited verifier
+        run: python scripts/verify_seidel_newton.py
+      - name: Run adversarial pytest suite
+        run: pytest -v
+      - name: Install elan and build Lean 4.36.0 library
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean
+          lake build
+          lake env lean AuditAxioms.lean > /tmp/axioms.txt
+          cat /tmp/axioms.txt
+          if grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" /tmp/axioms.txt; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi

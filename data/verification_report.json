@@ -1,0 +1,57 @@
+{
+  "ast_audit": {
+    "ast_div": 0,
+    "float_calls": 0,
+    "float_constants": 0
+  },
+  "complex_trace_towers": {
+    "eisenstein_3_div_k_max": 60,
+    "eisenstein_3_ndiv_k_max": 40,
+    "gaussian_even_k_max": 16
+  },
+  "exhaustive_rigidity": {
+    "n4_exhausted": 64,
+    "n5_exhausted": 1024,
+    "n7_c7_has_mu3": true
+  },
+  "newton_polygons": {
+    "rings_verified": [
+      "Z",
+      "Z[i]",
+      "Z[w]",
+      "Z[zeta_5]"
+    ]
+  },
+  "quartic_obstructions": [
+    {
+      "F_CS": 144,
+      "N0": 8,
+      "bound_proved": "N_alpha(6) <= 7",
+      "d": 6,
+      "ell": 2,
+      "family": "D5_icosahedral_d6",
+      "mod12_survivors": 1,
+      "mod24_survivors": 1,
+      "our_survivors": 0,
+      "real_quartic_cands": 3
+    },
+    {
+      "F_CS": 963,
+      "N0": 19,
+      "bound_proved": "N_alpha(14) <= 18",
+      "d": 14,
+      "ell": 5,
+      "family": "D7_cubic_d14",
+      "mod12_survivors": 0,
+      "mod24_survivors": 0,
+      "our_survivors": 0,
+      "real_quartic_cands": 1
+    }
+  ],
+  "real_trace_tower": {
+    "book_witnesses_verified": true,
+    "k_max_exact_gcd": 36
+  },
+  "sha256": "56eacde64740c6feb1a0d28e745d509b1950d51054f17eb2ba74820324c73edb",
+  "total_exact_assertions": 14670
+}

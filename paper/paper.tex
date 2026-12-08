@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\odd}{odd}
+
+\title{\textbf{Newton Polygons, Exact $p$-Adic Trace Towers, and Multiplicities\\
+of Real and Complex Seidel Matrices}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{8 December 2026}
+\emergencystretch=1.8em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A \in \C^{N \times N}$ be a Hermitian shifted Seidel matrix with diagonal $+1$ and off-diagonal entries in a finite group of roots of unity $\mu_q$, encoding real ($\mu_2 = \{\pm 1\}$) or complex ($\mu_4 = \{\pm 1, \pm i\}$, $\mu_p = \langle \zeta_p \rangle$) equiangular line systems via $G = \mu I_N - A \succeq 0$. Using the exact Sherman--Morrison--Woodbury factorization $\det(I_N - zA) = \det(I_N + \pi z B)\bigl(1 - z\,\mathbf{1}^T(I_N + \pi z B)^{-1}\mathbf{1}\bigr)$ over the cyclotomic ring $\Z[\zeta_q]$, we establish a unified $p$-adic arithmetic theory governing the characteristic polynomials, eigenvalue multiplicities, and power-sum moments $\Tr(A^k) - N^k$ of real and complex Seidel matrices.
+
+First (Theorem~\ref{thm:newton}), we reveal a sharp dichotomy between \emph{mod-$\pi$ symmetry} ($\mu_2, \mu_4$) and \emph{mod-$\pi$ antisymmetry} ($\mu_p$, $p \ge 3$ odd prime). For $\mu_2$ ($\pi = 2$) and $\mu_4$ ($\pi = 1 - i$), a palindromic walk-reversal involution proves $\pi \mid \mathbf{1}^T B^r \mathbf{1}$ for all $r \ge 1$, yielding exact lower Newton polygons with uniform slope $1$ ($\mu_2$) and $1/2$ ($\mu_4$) for even $N$, and a unique $2$-adic unit root $\lambda_0$ ($\lambda_0 \equiv N \pmod 4$ in the real case) plus $N - 1$ non-units for odd $N$. In contrast, for every odd prime $p \ge 3$ ($\pi = 1 - \zeta_p$, $\pi_+ = \pi\bar\pi \in \Z[\zeta_p]^+$), antisymmetry $B^T \equiv -B \pmod{\pi}$ breaks $\pi$-divisibility at walk length $r = 2$, yielding $v_{\pi_+}(e_j(A)) \ge \lceil(j-1)/2\rceil$ for all $N$ and $j \ge 1$; when $p \mid N$, every root satisfies $v_{\pi_+}(\lambda) \ge 1/3$ and the total valuation defect below $1/2$ obeys the sharp bound $\sum_{v_{\pi_+}(\lambda) < 1/2}(\frac{1}{2} - v_{\pi_+}(\lambda)) \le \frac{1}{2}$ (so at most three roots can attain the minimum slope $1/3$, sharp for Eisenstein matrices via $x^3 - 3x^2 + 3$, while all remaining roots have slope strictly $> 1/3$).
+
+Second (Theorem~\ref{thm:rigidity}), these Newton polygons strictly strengthen Neumann's theorem and the elementary codimension-$1$ argument $\ker(\mu I - A) \cap \mathbf{1}^\perp$ down to multiplicity $\ell = 1$: if a totally real algebraic integer $\mu > 2$ has $u_2(Q_\mu) \ge 2$ roots in $\overline{\Q}_2$ of valuation $< 1$ (e.g.\ $\mu = 2 + \sqrt{2}$, which passes the classical mod-$2$ test), then $N_{1/(\mu-1)}(d) \le d$ for \emph{every} $d \ge 1$; if $u_2(Q_\mu) = 1$, then $N_{1/(\mu-1)}(d) \le d$ for all odd $d$ and all even $d$ with $\lambda_0 \not\equiv d + 1 \pmod 4$. In particular, for every even reciprocal angle $\alpha = 1/(2k)$, $\det((2k+1)I_N - A)$ is odd for even $N$ and $\equiv 2 \pmod 4$ for $N \equiv 2k+3 \pmod 4$, proving $N_{1/(2k)}(d) \le d$ for all $d \not\equiv 2k \pmod 4$ ($75\%$ of all dimensions). Analogous $\C^d$ rigidity bounds follow for $\mu_4$ and $\mu_3$.
+
+Third (Theorem~\ref{thm:real-tower}), we determine the exact universal divisor $g_{\mathrm{odd}}(k)$ and $g_{\mathrm{even}}(k)$ of $\Tr(A^k) - N^k$ over all real shifted Seidel matrices for \emph{every} $k \ge 3$:
+\[
+  g_{\mathrm{odd}}(k) = 2^{2 + v_2(k)}\,\Lambda_{\mathrm{odd}}(k), \qquad
+  g_{\mathrm{even}}(k) = 2^{k + 2\cdot\mathbf{1}_{k \in \{2^a : a \ge 2\}}}\,\Lambda_{\mathrm{odd}}(k),
+\]
+where $\Lambda_{\mathrm{odd}}(k) = p$ if $k \in \{p^a, 2p^a\}$ for an odd prime $p$ ($a \ge 1$) and $1$ otherwise. Sharpness is proved for \emph{all} $k \ge 3$ by three explicit closed-form witness families: $A_{3, K_2}$, the disjoint path pair $M_t = P_{2t+1} \sqcup P_{2t-1}$ ($N = 4t$) with $A_{4, K_3}$, and the $2$-regular cycle pair $C_m \sqcup C_L$. Moreover, we prove two infinite switching-invariant locked-parity laws: $\frac{\Tr(A^k)-N^k}{2^{2+v_2(k)}} \equiv |E(G_M)| \pmod 2$ for all odd $N$ and all $k \ge 3$, and $\frac{\Tr(A^{2^a})-N^{2^a}}{2^{2^a+2}} \equiv \frac{\Tr(A^4)-N^4}{64} = \frac{N}{2}\frac{e_3}{8} - \frac{e_4}{16} \pmod 2$ for all even $N$ and all $a \ge 2$.
+
+Fourth (Theorem~\ref{thm:complex-tower}), we establish the corresponding $p$-adic trace towers over $\Z[\omega]$ and $\Z[i]$: $v_3 \ge 1 + v_3(k)$ ($3 \nmid N$, sharp for all $k \ge 3$ via $x^3 - 4x^2 + 6$) and $v_3 \ge \lfloor k/3 \rfloor + 1$ ($3 \mid N$, sharp for $3 \le k \le 60$) for Eisenstein matrices; and an exact crossover between lifting-the-exponent on $\lambda_0$ and Newton slope $1/2$ at $k = 4$ for odd-$N$ Gaussian matrices. Finally (Theorem~\ref{thm:quartic}), combining a self-contained second-moment framework with our $2$-adic Newton lattice eliminates quartic ($r = 4$) remainder candidates surviving both Cauchy--Schwarz and Rayleigh bounds---including the unique mod-$24$ survivor $f(x) = (x-3)^2(x^2+2x-9)$ for the icosahedral angle $\alpha = 1/\sqrt{5}$ at $d = 6, N_0 = 8$, proving $N_{1/\sqrt{5}}(6) \le 7$ and $N_{\alpha(D_7,1)}(14) \le 18$. All core algebraic reductions are mechanized in $36$ choice-free, Mathlib-free Lean~4.36.0 theorems and certified by an AST-audited zero-float verifier.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A set of $N$ equiangular lines in $\R^d$ (or $\C^d$) with common inner-product modulus $\alpha \in (0, 1)$ is represented by unit vectors $u_1, \dots, u_N$ satisfying $|\langle u_i, u_j \rangle| = \alpha$ for all $i \neq j$. Writing $\mu \coloneqq 1 + 1/\alpha > 2$, the rescaled Gram matrix takes the form
+\begin{equation}\label{eq:gram}
+  G \;=\; \mu I_N - A \;\succeq\; 0, \qquad \rank(G) \;\le\; d,
+\end{equation}
+where $A = I_N + S$ is a Hermitian \emph{shifted Seidel matrix} with diagonal entries $A_{ii} = 1$ and off-diagonal entries $|A_{ij}| = 1$~\cite{vanLintSeidel1966,LemmensSeidel1973,Seidel1973}. In the real case, $A \in \{-1, +1\}^{N \times N}$ is symmetric and writes as $A = J_N - 2M$, where $M \in \{0, 1\}^{N \times N}$ is the adjacency matrix of a simple graph $G_M = (V, E)$. In the complex case, finite-phase configurations with off-diagonal entries in $\mu_4 = \{\pm 1, \pm i\}$ (Gaussian Seidel matrices) or $\mu_p = \langle \zeta_p \rangle$ ($p \ge 3$ prime, notably Eisenstein $\mu_3 = \{1, \omega, \omega^2\}$) play a central role in complex equiangular tight frames and complex Seidel theory~\cite{BodmannElwood2010,GreavesSudaWajima2022}.
+
+Whenever $N > d$, the positive-semidefinite rank constraint~\eqref{eq:gram} forces $\mu = \lambda_{\max}(A)$ to be an eigenvalue of $A$ of multiplicity $\ell \ge N - d \ge 1$. For real matrices, a classical theorem of Neumann~\cite{LemmensSeidel1973} states that if $N > 2d$, then $1/\alpha$ must be an odd integer (equivalently $\mu \in 2\Z$). More generally, because $A = J_N - 2M$ acts as $-2M$ on the codimension-$1$ subspace $\mathbf{1}^\perp$, any eigenvalue $\mu$ of $A$ with multiplicity $\ell \ge 2$ admits a nonzero eigenvector in $\ker(\mu I_N - A) \cap \mathbf{1}^\perp$, forcing $-\mu/2$ to be an eigenvalue of the integer matrix $M$ and hence $\mu/2 \in \overline{\Z}$ (an algebraic integer); equivalently $\lambda = \frac{1-\alpha}{2\alpha} = \frac{\mu - 2}{2} \in \overline{\Z}$~\cite{Bukh2016,BDKS2018,JTYZZ2021}. While Jiang, Tidor, Yao, Zhang, and Zhao~\cite{JTYZZ2021} determined the asymptotic limit of $N_\alpha(d)$ as $d \to \infty$ in terms of the spectral radius order of $\lambda$, finite-dimensional bounds on $N(d)$ and $N_\alpha(d)$ depend critically on $p$-adic congruences for the characteristic polynomial $\chi_A(x) = \det(xI_N - A) = \sum_{j=0}^N (-1)^j e_j(A) x^{N-j}$, as demonstrated by Greaves, Koolen, Munemasa, and Sz\"oll\H{o}si~\cite{GreavesKMS2016}, Greaves and Yatsyna~\cite{GreavesYatsyna2019}, Greaves, Syatriadi, and Yatsyna~\cite{GreavesSyatriadiYatsyna2021}, and Greaves and Phan~\cite{GreavesPhan2024}.
+
+Three structural questions motivate the present paper:
+\begin{enumerate}
+  \item \emph{Exact $p$-adic Newton polygons across $\mu_2$, $\mu_4$, and $\mu_p$:} What are the exact lower envelopes of $v_p(e_j(A))$ for real, Gaussian, and odd-prime cyclotomic Seidel matrices, and how does the structure of $B \bmod \pi$ control whether all roots have uniform slope or split into distinct Newton segments?
+  \item \emph{Multiplicity rigidity at $\ell = 1$:} The elementary $\ker(\mu I_N - A) \cap \mathbf{1}^\perp$ argument yields no restriction when $\ell = 1$ (giving only $N_\alpha(d) \le d + 1$ when $\mu/2 \notin \overline{\Z}$). Can exact $p$-adic Newton polygons rule out even $\ell = 1$ for broad classes of algebraic and rational angles, unconditionally for all $d \ge 1$?
+  \item \emph{Complete $p$-adic trace towers:} For all $k \ge 3$ and both parities of $N$, what is the exact greatest common divisor $\gcd_A(\Tr(A^k) - N^k)$ over all real (and complex Gaussian/Eisenstein) shifted Seidel matrices, what governs the survival versus breakdown of odd prime factors $p \mid k$ and power-of-$2$ spikes, and how do these arithmetic constraints eliminate candidate spectra in finite dimensions?
+\end{enumerate}
+
+We resolve Questions~1 and~2 in Theorems~\ref{thm:newton} and~\ref{thm:rigidity}, completely determine the real trace tower (both universal divisibility and all-$k$ sharpness) in Theorem~\ref{thm:real-tower}, and establish universal complex $p$-adic trace towers (with all-$k$ sharpness for $3 \nmid N$ Eisenstein matrices and finite-$k$ sharpness verification for the remaining complex regimes, leaving all-$k$ complex sharpness as Open Problem~1) in Theorem~\ref{thm:complex-tower}. Theorem~\ref{thm:quartic} applies the $2$-adic Newton lattice to eliminate quartic ($r = 4$) remainder spectra. All proofs are self-contained and rely solely on standard algebraic number theory, linear algebra, and published matrix congruences~\cite{Arnold2006,Zarelua2008,Neukirch1999}.
+
+\paragraph{Formal and Computational Verification.}
+To accompany the analytical proofs, all code and formal proofs are publicly available at \url{https://github.com/lluiseriksson/seidel-newton-polygons-trace-towers} under the MIT license:
+(i) a standalone, Mathlib-free Lean~4.36.0 library \texttt{SeidelNewton} ($36$ theorems across four modules, compiled with \texttt{-DwarningAsError=\allowbreak true}, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}, and $36/36$ strictly choice-free without \texttt{Classical.choice}) formalizing the walk-parity induction, path-span translation identities, Newton-polygon slope and defect bounds, $2$-adic mod-$4$ rigidity and $75\%$ dimension exclusion, Newton-identity trace bridges, LTE and Gaussian crossover threshold lemmas, all Book-proof witness identities, and the exact quartic-discriminant exclusions (Lean does not formalize $\R$-valued spectral theory or $p$-adic analysis in $\Q_p$, which are proved analytically below);
+(ii) an AST-audited, stdlib-only zero-float Python verifier \texttt{scripts/verify\_seidel\_newton.py} ($14{,}670$ exact assertions, $0$ float literals, $0$ \texttt{float()} calls, $0$ \texttt{ast.Div} operators, backed by $6/6$ adversarial \texttt{pytest} tests).
+
+\section{Sherman--Morrison Factorizations and Unified \texorpdfstring{$p$}{p}-Adic Newton Polygons}
+\label{sec:newton}
+
+Let $q \in \{2, 4\} \cup \{p : p \ge 3 \text{ prime}\}$, let $\zeta_q = e^{2\pi i/q}$, and let $\cO_q = \Z[\zeta_q]$ be the corresponding cyclotomic ring of integers with unique prime ideal $(\pi)$ above the rational prime $p_q$ ($p_2 = p_4 = 2$, $p_p = p$), generated by $\pi = 1 - \zeta_q$ (so $\pi = 2$ for $q = 2$, $\pi = 1 - i$ for $q = 4$, and $\pi = 1 - \zeta_p$ for odd prime $p$). Let $\mathcal{S}_N(\mu_q)$ denote the set of $N \times N$ Hermitian matrices $A \in \mu_q^{N \times N}$ with $A_{ii} = 1$. Since every $u \in \mu_q$ satisfies $u \equiv 1 \pmod{\pi}$, every $A \in \mathcal{S}_N(\mu_q)$ admits a unique representation
+\begin{equation}\label{eq:decomp}
+  A \;=\; J_N - \pi B, \qquad B \in \cO_q^{N \times N}, \qquad B_{ii} = 0.
+\end{equation}
+Moreover, since $A$ is Hermitian with $|A_{ij}| = 1$, its characteristic polynomial $\chi_A(x) = \det(xI_N - A) = \sum_{j=0}^N (-1)^j e_j(A) x^{N-j}$ has coefficients in the totally real subring $\cO_q^+ = \cO_q \cap \R$ (in particular $\cO_q^+ = \Z$ for $q \in \{2, 3, 4\}$), with $e_1(A) = \Tr(A) = N$ and
+\begin{equation}\label{eq:e2-zero}
+  e_2(A) \;=\; \frac{\Tr(A)^2 - \Tr(A^2)}{2} \;=\; \frac{N^2 - N^2}{2} \;=\; 0.
+\end{equation}
+For odd prime $p$, let $\pi_+ \coloneqq (1 - \zeta_p)(1 - \zeta_p^{-1}) = -\zeta_p^{-1} \pi^2 \in \cO_p^+$ be the unique prime generator of $\cO_p^+$ above $p$ (so $v_\pi(x) = 2 v_{\pi_+}(x)$ for all $x \in \cO_p^+$, and for $p = 3$, $\cO_3^+ = \Z$ with $\pi_+ = 3$).
+
+\begin{lemma}[Sherman--Morrison--Woodbury Generating Identity]
+\label{lem:smw}
+For every $A = J_N - \pi B \in \mathcal{S}_N(\mu_q)$, the reciprocal characteristic polynomial $R_A(z) \coloneqq \det(I_N - zA) = \sum_{j=0}^N (-1)^j e_j(A) z^j$ satisfies the exact formal power series identity in $\cO_q[[z]]$:
+\begin{equation}\label{eq:smw}
+  R_A(z) \;=\; \det(I_N + \pi z B)\Bigl(1 - Nz - \sum_{r=1}^\infty (-\pi)^r W_r z^{r+1}\Bigr),
+\end{equation}
+where $W_r \coloneqq \mathbf{1}^T B^r \mathbf{1} \in \cO_q$ ($r \ge 0$, $W_0 = N$).
+\end{lemma}
+
+\begin{proof}
+Since $I_N - zA = (I_N + \pi z B) - z \mathbf{1}\mathbf{1}^T$ and $I_N + \pi z B$ is invertible in $M_N(\cO_q[[z]])$ with inverse $\sum_{r=0}^\infty (-\pi z)^r B^r$, the matrix determinant lemma gives
+\[
+  \det(I_N - zA) \;=\; \det(I_N + \pi z B)\bigl(1 - z\,\mathbf{1}^T(I_N + \pi z B)^{-1}\mathbf{1}\bigr),
+\]
+and expanding $(I_N + \pi z B)^{-1} = \sum_{r=0}^\infty (-\pi)^r B^r z^r$ yields~\eqref{eq:smw}.
+\end{proof}
+
+\begin{lemma}[Universal Walk-Parity Involution over Characteristic $2$]
+\label{lem:walk-parity}
+Let $M \in \F_2^{N \times N}$ be any symmetric matrix with zero diagonal ($M_{ii} = 0$). Then $W_r \coloneqq \mathbf{1}^T M^r \mathbf{1} = 0$ in $\F_2$ for every $r \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Lift $M$ to the $\{0, 1\}$-adjacency matrix of a simple loopless graph $G_M$, so $W_r = \mathbf{1}^T M^r \mathbf{1} \in \Z$ counts ordered walks $(v_0, v_1, \dots, v_r)$ of length $r$ in $G_M$. Walk reversal $(v_0, \dots, v_r) \mapsto (v_r, \dots, v_0)$ is an involution on the set of $r$-walks. Its fixed points are palindromic walks ($v_{r-j} = v_j$ for all $j$):
+\begin{itemize}
+  \item If $r = 2s + 1$ is odd, a palindromic walk would satisfy $v_s = v_{s+1}$, impossible since $M_{vv} = 0$. Hence there are no fixed points and $W_r \equiv 0 \pmod 2$.
+  \item If $r = 2s$ ($s \ge 1$) is even, a palindromic walk $(v_0, \dots, v_s, v_{s-1}, \dots, v_0)$ is uniquely determined by its first half $(v_0, \dots, v_s)$, an arbitrary $s$-walk. Hence $W_{2s} \equiv W_s \pmod 2$.
+\end{itemize}
+By strong induction on $r$ (Lean~4: \texttt{walk\_parity\_universal}), $W_r \equiv 0 \pmod 2$ for every $r \ge 1$.
+\end{proof}
+
+\begin{theorem}[Unified $p$-Adic Newton Polygons for Real, Gaussian, and Cyclotomic Seidel Matrices]
+\label{thm:newton}
+Let $A = J_N - \pi B \in \mathcal{S}_N(\mu_q)$ ($N \ge 1$) with characteristic polynomial $\chi_A(x) = \sum_{j=0}^N (-1)^j e_j(A) x^{N-j}$.
+\begin{enumerate}
+  \item \textbf{Real Seidel matrices ($\mu_2 = \{\pm 1\} \subset \Z$, $\pi = 2$, $B = M$ symmetric):}
+  \begin{enumerate}
+    \item If $N$ is even, then $2^j \mid e_j(A)$ for all $1 \le j \le N$; equivalently $P_A(u) \coloneqq 2^{-N}\chi_A(2u) \in \Z[u]$ is monic, and every root $\lambda$ of $\chi_A$ in $\overline{\Q}_2$ satisfies $v_2(\lambda) \ge 1$.
+    \item If $N$ is odd, then $2^{j-1} \mid e_j(A)$ for all $1 \le j \le N$ with $e_1(A) = N$ odd. Over $\Q_2$, $\chi_A(x)$ factors as $(x - \lambda_0) Q(x)$ with a unique $2$-adic unit root $\lambda_0 \in \Z_2$ satisfying
+    \begin{equation}\label{eq:lambda0-mod8}
+      \lambda_0 \;=\; N + 4\delta \quad (\delta \in \Z_2,\;\; \delta \equiv |E(G_M)| \pmod 2),
+    \end{equation}
+    while all $N - 1$ roots of $Q(x)$ in $\overline{\Q}_2$ satisfy $v_2(\lambda) \ge 1$.
+  \end{enumerate}
+  \item \textbf{Gaussian complex Seidel matrices ($\mu_4 = \{\pm 1, \pm i\} \subset \Z[i]$, $\pi = 1 - i$):}
+  The reduced matrix $B \bmod \pi$ over $\Z[i]/(\pi) \cong \F_2$ is \emph{symmetric} with zero diagonal, whence $\pi \mid W_r$ for all $r \ge 1$. Consequently:
+  \begin{enumerate}
+    \item If $N$ is even, then $v_2(e_j(A)) \ge \lceil j/2 \rceil$ for all $1 \le j \le N$, and every root $\lambda$ of $\chi_A$ in $\overline{\Q}_2$ satisfies $v_2(\lambda) \ge 1/2$.
+    \item If $N$ is odd, then $v_2(e_j(A)) \ge \lceil (j-1)/2 \rceil$ for all $1 \le j \le N$; $\chi_A(x)$ has a unique $2$-adic unit root $\lambda_0 \in \Z_2$ ($\lambda_0 \equiv N \pmod 2$), and the remaining $N - 1$ roots satisfy $v_2(\lambda) \ge 1/2$.
+  \end{enumerate}
+  \item \textbf{Odd-prime cyclotomic Seidel matrices ($\mu_p \subset \Z[\zeta_p]$, $p \ge 3$ prime, $\pi = 1 - \zeta_p$):}
+  The reduced matrix $B \bmod \pi$ over $\Z[\zeta_p]/(\pi) \cong \F_p$ is \emph{antisymmetric} ($B^T \equiv -B \pmod{\pi}$), so $W_1 \equiv 0 \pmod{\pi}$ whereas $W_2 \not\equiv 0 \pmod{\pi}$ in general. Consequently, for \emph{every} $N \ge 1$ and $1 \le j \le N$,
+  \begin{equation}\label{eq:cyclotomic-ej}
+    v_{\pi_+}(e_j(A)) \;\ge\; \left\lceil \frac{j - 1}{2} \right\rceil \qquad \bigl(\text{i.e.\ } v_p(e_j(A)) \;\ge\; \frac{2}{p - 1}\left\lceil \frac{j - 1}{2} \right\rceil\bigr).
+  \end{equation}
+  In particular, for Eisenstein matrices ($p = 3$, $\cO_3^+ = \Z$, $\pi_+ = 3$), $v_3(e_j(A)) \ge \lceil(j-1)/2\rceil$ for all $j \ge 1$, and:
+  \begin{enumerate}
+    \item If $p \nmid N$, $\chi_A(x)$ has a unique $\pi_+$-adic unit root $\lambda_0$ and $N - 1$ roots with $v_{\pi_+}(\lambda) \ge 1/2$ ($v_p(\lambda) \ge \frac{1}{p-1}$).
+    \item If $p \mid N$, then \emph{every} root $\lambda$ of $\chi_A$ satisfies $v_{\pi_+}(\lambda) \ge 1/3$ ($v_p(\lambda) \ge \frac{2}{3(p-1)}$), and the total valuation defect below $1/2$ obeys the sharp bound
+    \begin{equation}\label{eq:newton-defect}
+      \sum_{\lambda :\, v_{\pi_+}(\lambda) < 1/2} \left(\frac{1}{2} - v_{\pi_+}(\lambda)\right) \;\le\; \frac{1}{2}.
+    \end{equation}
+    In particular, \emph{at most three} roots (in fact $0$ or $3$) can attain the exact minimum slope $v_{\pi_+}(\lambda) = 1/3$, while every other root satisfies $v_{\pi_+}(\lambda) > 1/3$ (segments of intermediate slope such as $2/5$ of length $5$ also satisfy~\eqref{eq:newton-defect} with equality $5(\frac{1}{2} - \frac{2}{5}) = \frac{1}{2}$). For $p = 3$, the minimum slope $1/3$ is attained sharply by the $3 \times 3$ single-$\omega$-edge Eisenstein matrix with $\chi_A(x) = x^3 - 3x^2 + 3$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We apply Lemma~\ref{lem:smw} in each of the three cases.
+
+\emph{Proof of (1).} Here $\pi = 2$ and $B = M$ is symmetric with zero diagonal. By Lemma~\ref{lem:walk-parity}, $2 \mid W_r$ for every $r \ge 1$, so $(-2)^r W_r z^{r+1} = (-1)^r (W_r/2)(2z)^{r+1}$ has integer coefficients as a series in $u \coloneqq 2z$. Write $\widehat{W}(u) \coloneqq \sum_{r=1}^\infty (-1)^r (W_r/2) u^{r+1} \in u^2 \Z[[u]]$. Then $\det(I_N + 2zM) = \det(I_N + uM) \in 1 + u\Z[u]$, and~\eqref{eq:smw} becomes
+\begin{equation}\label{eq:real-u}
+  R_A(z) \;=\; \det(I_N + uM)\bigl(1 - Nz - \widehat{W}(u)\bigr).
+\end{equation}
+If $N = 2m$ is even, then $Nz = mu$, so $R_A(z) \in \Z[[2z]] \cap \Z[z] = \Z[2z]$; comparing coefficients of $z^j$ yields $2^j \mid e_j(A)$ for all $1 \le j \le N$. Thus the lower Newton polygon of $\chi_A(x)$ lies on or above the line of slope $1$, so every root in $\overline{\Q}_2$ satisfies $v_2(\lambda) \ge 1$~\cite[Ch.~II, Prop.~6.3]{Neukirch1999}.
+
+If $N$ is odd,~\eqref{eq:real-u} gives $R_A(z) = \det(I_N + 2zM)(1 - Nz) - \det(I_N + 2zM)\widehat{W}(2z)$. The second term lies in $\Z[[2z]]$ (so its $z^j$-coefficient is divisible by $2^j$), while the $z^j$-coefficient of $\det(I_N + 2zM)(1 - Nz)$ is divisible by $2^{j-1}$ for all $j \ge 1$, with $z^1$-coefficient $-N$ odd. Thus the $2$-adic Newton polygon of $\chi_A(x)$ has vertices $(0, 0)$ and $(1, 0)$ (slope $0$, length $1$), while all points $(j, v_2(e_j))$ for $j \ge 2$ lie on or above $y = j - 1$ (slope $\ge 1$, length $N - 1$). By the Newton polygon theorem over $\Q_2$, $\chi_A(x) = (x - \lambda_0)Q(x)$ in $\Z_2[x]$ with $v_2(\lambda_0) = 0$ and $v_2(\lambda) \ge 1$ for all $N - 1$ roots $\lambda$ of $Q$. To establish~\eqref{eq:lambda0-mod8}, expand $\Tr(A^3) = \Tr((J_N - 2M)^3) = N^3 - 12 N |E| + 12\sum_i d_i^2 - 48 T$, where $d_i$ are vertex degrees and $T = \frac{1}{6}\Tr(M^3)$ is the triangle count; since $\sum_i d_i^2 \equiv \sum_i d_i = 2|E| \equiv 0 \pmod 2$, we have $\Tr(A^3) - N^3 \equiv -12N|E| \equiv 4|E| \pmod 8$. On the other hand, writing $q_3 \coloneqq \sum_{i=1}^{N-1} \lambda_i^3 \in 8\Z_2$ (as each $\lambda_i \in 2\overline{\Z}_2$), we get $\lambda_0^3 - N^3 = (\Tr(A^3) - N^3) - q_3 \equiv 4|E| \pmod 8$. Since $\lambda_0$ and $N$ are odd, $\lambda_0^2 + \lambda_0 N + N^2 \equiv 1 + 1 + 1 = 3 \equiv 1 \pmod 2$ is a unit in $\Z_2$, so dividing yields $\lambda_0 - N \equiv 4|E| \pmod 8$, proving~\eqref{eq:lambda0-mod8}.
+
+\emph{Proof of (2).} For $q = 4$ ($\pi = 1 - i$, $\Z[i]/(\pi) \cong \F_2$), the off-diagonal entries of $B = (J_N - A)/\pi$ take values in $\{0, 1, 1 + i, i\}$ according as $A_{ij} \in \{1, i, -1, -i\}$. Since $A_{ji} = \overline{A_{ij}}$ and $\bar\pi = 1 + i = i\pi$, we have $B_{ji} = (1 - \overline{A_{ij}})/\pi = (\bar\pi/\pi)\,\overline{(1 - A_{ij})/\pi} = i\,\overline{B_{ij}}$. Because $i \equiv 1 \pmod{\pi}$ and complex conjugation acts trivially on $\Z[i]/(\pi) = \F_2$, it follows that $B_{ji} \equiv B_{ij} \pmod{\pi}$. Hence $B \bmod \pi \in \F_2^{N \times N}$ is symmetric with zero diagonal, so Lemma~\ref{lem:walk-parity} implies $\pi \mid W_r$ for every $r \ge 1$. Therefore $(-\pi)^r W_r z^{r+1} \in \pi^{r+1}\Z[i] z^{r+1}$. If $N$ is even, then $N \in 2\Z \subset \pi^2\Z[i] \subset \pi\Z[i]$, so~\eqref{eq:smw} implies $R_A(z) \in \Z[i][\pi z]$, i.e.\ $e_j(A) \in \Z \cap \pi^j \Z[i] = 2^{\lceil j/2 \rceil}\Z$ (Lean~4: \texttt{gaussian\_even\_newton\_bound}), giving uniform slope $\ge 1/2$. If $N$ is odd, the same decomposition as in~(1)(b) gives $e_j(A) \in \Z \cap \pi^{j-1}\Z[i] = 2^{\lceil (j-1)/2 \rceil}\Z$ with $e_1(A) = N$ odd, yielding one $2$-adic unit $\lambda_0 \equiv N \pmod 2$ and $N - 1$ roots of valuation $\ge 1/2$.
+
+\emph{Proof of (3).} For an odd prime $p \ge 3$ ($\pi = 1 - \zeta_p$, $\cO_p/(\pi) \cong \F_p$), every $A_{ij} = \zeta_p^a$ satisfies $B_{ij} = (1 - \zeta_p^a)/\pi = 1 + \zeta_p + \dots + \zeta_p^{a-1} \equiv a \pmod{\pi}$. Since $A_{ji} = \overline{A_{ij}} = \zeta_p^{-a}$, we obtain $B_{ji} \equiv -a \equiv -B_{ij} \pmod{\pi}$: the matrix $B \bmod \pi \in \F_p^{N \times N}$ is \emph{antisymmetric}. Thus $W_1 = \mathbf{1}^T B \mathbf{1} \equiv 0 \pmod{\pi}$, so the $r = 1$ term $(-\pi)W_1 z^2$ in~\eqref{eq:smw} lies in $\pi^2 \cO_p z^2$ (consistent with $e_2(A) = 0$). However, for $r \ge 2$, $(-\pi)^r W_r z^{r+1}$ is guaranteed only to lie in $\pi^r \cO_p z^{r+1}$ (indeed, $W_2 = \mathbf{1}^T B^2 \mathbf{1} \equiv -\sum_i (\sum_j B_{ij})^2 \pmod{\pi}$ is generically nonzero mod $p$). Thus for \emph{every} $N \ge 1$ (even when $p \mid N$),~\eqref{eq:smw} yields $e_j(A) \in \cO_p^+ \cap \pi^{j-1}\cO_p$. Because $v_\pi(x) = 2 v_{\pi_+}(x)$ is even for every $x \in \cO_p^+$, we obtain $v_{\pi_+}(e_j(A)) \ge \lceil (j-1)/2 \rceil$ for all $j \ge 1$, proving~\eqref{eq:cyclotomic-ej}.
+
+If $p \nmid N$, then $v_{\pi_+}(e_1) = 0$, giving the segment $(0, 0)$--$(1, 0)$ of slope $0$ and $v_{\pi_+}(e_j) \ge \lceil (j-1)/2 \rceil \ge (j-1)/2$ (slope $\ge 1/2$ on the remaining $N - 1$ roots). If $p \mid N$, then $v_{\pi_+}(e_1) = v_{\pi_+}(N) \ge (p-1)/2 \ge 1$, $e_2(A) = 0$ ($v_{\pi_+}(e_2) = \infty$), and $v_{\pi_+}(e_j) \ge \lceil (j-1)/2 \rceil$ for all $j \ge 3$. Checking $v_{\pi_+}(e_j)/j$: for $j = 1$ we have $\ge 1 > 1/3$; for $j = 2$, $\infty$; for $j = 3$, $\ge 1/3$; and for $j \ge 4$, $\lceil(j-1)/2\rceil / j \ge (j-1)/(2j) \ge 3/8 > 1/3$. Thus every segment of the lower Newton polygon of $\chi_A$ has slope $\ge 1/3$, so $v_{\pi_+}(\lambda) \ge 1/3$ for every root $\lambda$. Now let $L \ge 0$ be the total number of roots of $\chi_A$ with $v_{\pi_+}(\lambda) < 1/2$. By the Newton polygon theorem, $(L, Y)$ is a vertex of the lower Newton polygon with $Y = \sum_{v_{\pi_+}(\lambda) < 1/2} v_{\pi_+}(\lambda) = v_{\pi_+}(e_L(A))$. If $L = 0$,~\eqref{eq:newton-defect} is trivial; if $L \ge 1$, then $Y \ge \lceil (L-1)/2 \rceil = \lfloor L/2 \rfloor$ (trivially for $L = 1$ since $Y \ge 1$, impossible for $L = 2$ since $e_2 = 0$, and by~\eqref{eq:cyclotomic-ej} for $L \ge 3$), whence $L \le 2Y + 1$ (Lean~4: \texttt{cyclotomic\_newton\_defect\_le\_half}) and therefore
+\[
+  \sum_{\lambda :\, v_{\pi_+}(\lambda) < 1/2} \left(\frac{1}{2} - v_{\pi_+}(\lambda)\right) \;=\; \frac{L}{2} - Y \;\le\; \frac{1}{2},
+\]
+proving~\eqref{eq:newton-defect}. In particular, each root of exact valuation $1/3$ contributes $\frac{1}{2} - \frac{1}{3} = \frac{1}{6}$ to the left-hand side of~\eqref{eq:newton-defect}, so the number $k$ of roots with $v_{\pi_+}(\lambda) = 1/3$ satisfies $k/6 \le 1/2$, i.e.\ $k \le 3$ (Lean~4: \texttt{cyclotomic\_slope\_one\_third\_at\_most\_three}); since the endpoint $(k, k/3)$ of a slope-$1/3$ segment is an integer lattice point, $k \in \{0, 3\}$. For $p = 3$, the $3 \times 3$ Eisenstein matrix $A$ with $A_{12} = \omega$, $A_{21} = \omega^2$, and all other entries $1$ has $\det(xI_3 - A) = x^3 - 3x^2 + 3$, attaining slope $1/3$ on all three roots.
+\end{proof}
+
+\begin{remark}[Relation to Greaves--Yatsyna~\cite{GreavesYatsyna2019} and Greaves--Phan~\cite{GreavesPhan2024}]
+\label{rem:greaves-comparison}
+For real Seidel matrices $S = A - I_N$, Greaves and Yatsyna~\cite{GreavesYatsyna2019} and Greaves and Phan~\cite{GreavesPhan2024} analyzed the congruence classes of $\chi_S(x) \pmod{2^e}$ (establishing sharp counts $2^{\binom{e-2}{2}}$ for even $N$ and $2^{\binom{e-2}{2}+1}$ for odd $N$), from which the real coefficient divisibilities $2^j \mid e_j(A)$ ($N$ even) and $2^{j-1} \mid e_j(A)$ ($N$ odd) of Theorem~\ref{thm:newton}(1) can also be extracted. Our contribution in Theorem~\ref{thm:newton} is fourfold: (i)~a ten-line generating-function proof via Sherman--Morrison and the walk-reversal involution that unifies real ($\mu_2$), Gaussian ($\mu_4$), and odd-prime cyclotomic ($\mu_p$) Seidel matrices; (ii)~the mod-$\pi$ symmetry/antisymmetry dichotomy and the exact Newton-defect law~\eqref{eq:newton-defect} for odd primes $p$; (iii)~the odd-$N$ refinement $\lambda_0 = N + 4\delta$ ($\delta \equiv |E| \pmod 2$) governing $\ell = 1$ determinant rigidity (Theorem~\ref{thm:rigidity}(2)); and (iv)~the exact all-$k$ trace towers and infinite locked-parity laws in Theorems~\ref{thm:real-tower}--\ref{thm:complex-tower}.
+\end{remark}
+
+\section{\texorpdfstring{$p$}{p}-Adic Multiplicity Rigidity for Real and Complex Equiangular Lines}
+\label{sec:rigidity}
+
+As recalled in Section~\ref{sec:intro}, the elementary linear-algebraic observation $\dim(\ker(\mu I_N - A) \cap \mathbf{1}^\perp) \ge \ell - 1$ shows that whenever $\mu/2 \notin \overline{\Z}$, any real shifted Seidel matrix has multiplicity $\ell \le 1$ at $\mu$, giving $N_{1/(\mu-1)}(d) \le d + 1$ for all $d \ge 1$. Theorem~\ref{thm:newton} strictly strengthens this bound down to $\ell = 1$ across all dimensions.
+
+For a monic irreducible polynomial $Q(x) = x^m + a_1 x^{m-1} + \dots + a_m \in \Z[x]$ and a rational prime $p$ with threshold slope $\tau > 0$, define the \emph{sub-threshold root count}
+\[
+  u_p^{(\tau)}(Q) \;\coloneqq\; \#\bigl\{\beta \in \overline{\Q}_p : Q(\beta) = 0,\; v_p(\beta) < \tau\bigr\},
+\]
+which is read directly from the $p$-adic Newton polygon of $Q$ (in particular, $u_2^{(1)}(Q) = 0 \iff 2^j \mid a_j\ \forall j$, and $u_2^{(1)}(Q) = 1 \iff 2 \nmid a_1$ and $2^{j-1} \mid a_j\ \forall j \ge 2$).
+
+\begin{theorem}[$p$-Adic Multiplicity Rigidity at $\ell = 1$ for Real and Complex Equiangular Lines]
+\label{thm:rigidity}
+Let $\mu > 2$ be a totally real algebraic integer with minimal polynomial $Q_\mu(x) \in \Z[x]$ of degree $m \ge 1$, and set $\alpha = 1/(\mu - 1)$.
+\begin{enumerate}
+  \item \textbf{Real equiangular lines ($\R^d$, $A \in \mathcal{S}_N(\mu_2)$):}
+  \begin{enumerate}
+    \item If $u_2^{(1)}(Q_\mu) \ge 2$, then $\mu$ is not an eigenvalue of \emph{any} real shifted Seidel matrix of any order $N \ge 1$; consequently,
+    \[
+      N_\alpha(d) \;\le\; d \qquad \forall\, d \ge 1.
+    \]
+    In particular, for $\mu = 2 + \sqrt{2}$ ($Q_\mu(x) = x^2 - 4x + 2$, which satisfies the classical mod-$2$ criterion $Q_\mu(x) \equiv x^2 \pmod 2$ yet has $u_2^{(1)}(Q_\mu) = 2$ with both roots of $2$-adic valuation $1/2$), we have $N_{1/(1+\sqrt{2})}(d) \le d$ for every $d \ge 1$.
+    \item If $u_2^{(1)}(Q_\mu) = 1$, then $Q_\mu$ has a unique $2$-adic unit root $\lambda_* \in \Z_2$. No even-$N$ real shifted Seidel matrix has $\mu$ as an eigenvalue, and any odd-$N$ realization with $N > d$ has multiplicity $\ell = 1$ ($N = d + 1$) and must satisfy $N \equiv \lambda_* \pmod 4$ in $\Z_2$. Hence
+    \[
+      N_\alpha(d) \;\le\; d \qquad \text{whenever } d + 1 \not\equiv \lambda_* \pmod 4,
+    \]
+    in particular for every odd $d$ and half of all even $d$.
+  \end{enumerate}
+  \item \textbf{75\% universal dimension exclusion for $\alpha = 1/(2k)$:}
+  For every integer $k \ge 1$ ($\mu = 2k + 1$, $\alpha = 1/(2k)$) and every $A \in \mathcal{S}_N(\mu_2)$,
+  \[
+    \det\bigl((2k+1)I_N - A\bigr) \;\equiv\;
+    \begin{cases}
+      1 \pmod 2 & \text{if } N \text{ is even},\\
+      2 \pmod 4 & \text{if } N \equiv 2k + 3 \pmod 4.
+    \end{cases}
+  \]
+  Hence $N_{1/(2k)}(d) \le d$ for \emph{every} dimension $d \not\equiv 2k \pmod 4$ (e.g.\ $N_{1/2}(d) \le d$ for all $d \equiv 0, 1, 3 \pmod 4$, whereas $N_{1/2}(2) = 3$ at $d = 2 \equiv 2 \pmod 4$).
+  \item \textbf{Complex Gaussian ($\mu_4$) and Eisenstein ($\mu_3$) equiangular lines in $\C^d$:}
+  Let $N_\alpha^{\mu_q}(d)$ denote the maximum number of complex equiangular lines in $\C^d$ at angle $\alpha$ realizable by a matrix in $\mathcal{S}_N(\mu_q)$.
+  \begin{enumerate}
+    \item Over $\mu_4$: if $u_2^{(1/2)}(Q_\mu) \ge 2$, then $N_\alpha^{\mu_4}(d) \le d$ for all $d \ge 1$; if $u_2^{(1/2)}(Q_\mu) = 1$, then $N_\alpha^{\mu_4}(d) \le d$ for every odd $d$.
+    \item Over $\mu_3$: define the $3$-adic Newton defect $\delta_3(Q_\mu) \coloneqq \sum_{\beta :\, v_3(\beta) < 1/2} (\frac{1}{2} - v_3(\beta))$. If $\delta_3(Q_\mu) > 1/2$ (or if any root of $Q_\mu$ has $v_3(\beta) < 1/3$ when $3 \mid N$ and $u_3^{(1/2)}(Q_\mu) \ge 2$), then $N_\alpha^{\mu_3}(d) \le d$ for all $d \ge 1$. If $\delta_3(Q_\mu) \in (1/4, 1/2]$ and $u_3^{(1/2)}(Q_\mu) \ge 2$, then no $3 \nmid N$ realization exists (so $N_\alpha^{\mu_3}(d) \le d$ whenever $d \not\equiv 2 \pmod 3$, and any $N > d$ with $3 \mid N$ has multiplicity $\ell = 1$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $N > d$ lines at angle $\alpha = 1/(\mu - 1)$ are realized by $A \in \mathcal{S}_N(\mu_q)$ ($q \in \{2, 3, 4\}$). Then $\chi_A(x) \in \Z[x]$ is divisible by $Q_\mu(x)^\ell$ where $\ell = N - d \ge 1$. Hence the number of roots of $\chi_A$ in $\overline{\Q}_{p_q}$ of valuation $< \tau$ is at least $\ell\,u_{p_q}^{(\tau)}(Q_\mu)$.
+
+For~(1), take $q = 2$, $\tau = 1$. By Theorem~\ref{thm:newton}(1), $\chi_A$ has $0$ roots of $v_2 < 1$ when $N$ is even, and exactly $1$ root ($\lambda_0 \equiv N \pmod 4$) of $v_2 < 1$ when $N$ is odd. Thus $\ell\,u_2^{(1)}(Q_\mu) \le 0$ ($N$ even) and $\le 1$ ($N$ odd). If $u_2^{(1)}(Q_\mu) \ge 2$, no $\ell \ge 1$ is possible, proving~(1)(a). If $u_2^{(1)}(Q_\mu) = 1$, then $N$ must be odd, $\ell = 1$ (so $N = d + 1$), and the unique root $\lambda_* \in \Z_2$ of $Q_\mu$ with $v_2(\lambda_*) < 1$ must equal $\lambda_0 \in \Z_2$, forcing $\lambda_* = \lambda_0 \equiv N = d + 1 \pmod 4$ (Lean~4: \texttt{real\_2adic\_rigidity\_mod4}, \texttt{sqrt2\_plus\_2\_passes\_mod2\_fails\_newton2}).
+
+For~(2), let $\mu = 2k + 1$ ($Q_\mu(x) = x - (2k + 1)$, $u_2^{(1)}(Q_\mu) = 1$, $\lambda_* = 2k + 1$). Over $\overline{\Q}_2$, $\det(\mu I_N - A) = \prod_{i=1}^N (\mu - \lambda_i)$. When $N$ is even, every $\lambda_i$ satisfies $v_2(\lambda_i) \ge 1$, so $\mu - \lambda_i$ is a unit in $\overline{\Z}_2$ and $\det(\mu I_N - A)$ is an odd integer. When $N$ is odd, $\mu - \lambda_i$ is a $2$-adic unit for all $i \ge 1$, while $\lambda_0 \equiv N \pmod 4$ by~\eqref{eq:lambda0-mod8}; hence if $N \equiv 2k + 3 \pmod 4$, then $\mu - \lambda_0 \equiv (2k+1) - (2k+3) \equiv 2 \pmod 4$ has exact $2$-adic valuation $1$, forcing $v_2(\det(\mu I_N - A)) = 1$, i.e.\ $\det(\mu I_N - A) \equiv 2 \pmod 4$ (Lean~4: \texttt{alpha\_even\_inv\_75pct\_exclusion}).
+
+For~(3), apply the root-counting argument to Theorem~\ref{thm:newton}(2) ($\tau = 1/2$, at most $0$ roots for even $N$ and $1$ for odd $N$), and for $\mu_3$ apply Theorem~\ref{thm:newton}(3): when $3 \nmid N$, at most $1$ root has $v_3 < 1/2$ (ruling out $u_3^{(1/2)}(Q_\mu) \ge 2$); when $3 \mid N$, additivity of the valuation defect across factors of $\chi_A$ yields $\ell\,\delta_3(Q_\mu) \le 1/2$ by~\eqref{eq:newton-defect}, ruling out $\ell \ge 1$ if $\delta_3(Q_\mu) > 1/2$ and forcing $\ell = 1$ if $\delta_3(Q_\mu) \in (1/4, 1/2]$.
+\end{proof}
+
+\begin{remark}[Exhaustive Verification and Sharpness at $N = 5, 7$]
+Our zero-float verifier checks all $2^{10} = 1{,}024$ real shifted Seidel matrices of order $N = 5$ ($5 \equiv 1 \pmod 4$): every single one satisfies $v_2(\det(3 I_5 - A)) = 1$ (zero singular matrices) and $\det(A^2 - 4A + 2I_5) \neq 0$, whereas for $N = 7$ ($7 \equiv 3 \pmod 4$), the $2$-regular cycle $M = C_7$ yields $\det(3 I_7 - A) = 0$. Similarly, all $64$ matrices of order $N = 4$ have odd $\det(3I_4 - A)$.
+\end{remark}
+
+\section{Complete Exact Determination of the Real Seidel Trace Tower}
+\label{sec:real-tower}
+
+For each $k \ge 1$, define the universal odd-order and even-order trace-difference greatest common divisors over all real shifted Seidel matrices:
+\[
+  g_{\mathrm{odd}}(k) \;\coloneqq\; \gcd\bigl\{\Tr(A^k) - N^k : N \ge 1 \text{ odd},\; A \in \mathcal{S}_N(\mu_2)\bigr\},
+\]
+\[
+  g_{\mathrm{even}}(k) \;\coloneqq\; \gcd\bigl\{\Tr(A^k) - N^k : N \ge 2 \text{ even},\; A \in \mathcal{S}_N(\mu_2)\bigr\}.
+\]
+Since $\Tr(A) = N$ and $\Tr(A^2) = N^2$ identically, $g_{\mathrm{odd}}(k) = g_{\mathrm{even}}(k) = 0$ for $k \in \{1, 2\}$. For $k \ge 3$, define the modified odd von Mangoldt exponential
+\begin{equation}\label{eq:lambda-odd}
+  \Lambda_{\mathrm{odd}}(k) \;\coloneqq\;
+  \begin{cases}
+    p & \text{if } k = p^a \text{ or } k = 2p^a \text{ for an odd prime } p \text{ and } a \ge 1,\\
+    1 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+We recall the classical Euler--Fermat matrix congruence (Arnold~\cite{Arnold2006}, Zarelua~\cite{Zarelua2008}): for every integer matrix $X \in M_N(\Z)$ (or equivalently, for the power sums $s_k(P)$ of any monic polynomial $P \in \Z[x]$, realized via its companion matrix), every prime $p$, and all integers $a \ge 1$, $m \ge 1$,
+\begin{equation}\label{eq:zarelua}
+  \Tr(X^{p^a m}) \;\equiv\; \Tr(X^{p^{a-1} m}) \pmod{p^a}.
+\end{equation}
+
+\begin{theorem}[Complete Exact Real Seidel Trace Tower and Infinite Locked-Parity Laws]
+\label{thm:real-tower}
+For \emph{every} integer $k \ge 3$:
+\begin{enumerate}
+  \item \textbf{Exact universal divisors (sharp for all $k \ge 3$):}
+  \begin{equation}\label{eq:exact-gcds}
+    g_{\mathrm{odd}}(k) \;=\; 2^{2 + v_2(k)}\,\Lambda_{\mathrm{odd}}(k), \qquad
+    g_{\mathrm{even}}(k) \;=\; 2^{k + 2\cdot\mathbf{1}_{k \in \{2^a : a \ge 2\}}}\,\Lambda_{\mathrm{odd}}(k).
+  \end{equation}
+  \item \textbf{Infinite odd-$N$ switching-invariant locked-parity law:} For every odd $N \ge 1$, every $A = J_N - 2M \in \mathcal{S}_N(\mu_2)$, and \emph{every} $k \ge 3$,
+  \begin{equation}\label{eq:odd-lock}
+    \frac{\Tr(A^k) - N^k}{2^{2 + v_2(k)}} \;\equiv\; |E(G_M)| \pmod 2,
+  \end{equation}
+  and the bit $|E(G_M)| \bmod 2$ is invariant under Seidel switching $A \mapsto DAD$ ($D = \mathrm{diag}(\pm 1)$).
+  \item \textbf{Infinite even-$N$ power-of-$2$ locked-parity law and exact Newton bridge:} For every even $N = 2m \ge 2$, every $A = J_N - 2M \in \mathcal{S}_N(\mu_2)$, and \emph{every} $a \ge 2$, writing $\tilde{e}_j \coloneqq e_j(A)/2^j \in \Z$, $S_2^{\deg} \coloneqq \sum_{i=1}^N d_i^2$, and $W \coloneqq \sum_{\{u,v\} \in E} d_u d_v$,
+  \begin{equation}\label{eq:even-lock}
+    \frac{\Tr(A^{2^a}) - N^{2^a}}{2^{2^a + 2}} \;\equiv\; \frac{\Tr(A^4) - N^4}{64} \;=\; m\tilde{e}_3 - \tilde{e}_4 \;\equiv\; -m^2|E| + (m+1)\tfrac{S_2^{\deg}}{2} + \tbinom{|E|}{2} - W \pmod 2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish all universal divisibilities and locked-parity laws first, and then prove exact sharpness for all $k \ge 3$ using three explicit closed-form graph families.
+
+\medskip
+\noindent\textbf{Part I: Universal Divisibility and Locked-Parity Laws.}
+
+\emph{(a) Odd-prime factor $\Lambda_{\mathrm{odd}}(k)$ (both parities of $N$).}
+Suppose $k = p^a m$ with $p$ an odd prime, $a \ge 1$, and $m \in \{1, 2\}$. Iterating~\eqref{eq:zarelua} on $A$ and on the $1 \times 1$ matrix $(N)$ gives $\Tr(A^k) - N^k \equiv \Tr(A^m) - N^m = 0 \pmod p$ because $\Tr(A^1) = N$ and $\Tr(A^2) = N^2$. Thus $\Lambda_{\mathrm{odd}}(k) \mid (\Tr(A^k) - N^k)$ unconditionally.
+
+\emph{(b) Odd-$N$ $2$-adic law and infinite locked parity~\eqref{eq:odd-lock}.}
+Let $N$ be odd and $A = J_N - 2M \in \mathcal{S}_N(\mu_2)$. Switching at a vertex of degree $d$ replaces $|E|$ by $|E| + (N - 1 - 2d) \equiv |E| \pmod 2$ since $N - 1$ is even (Lean~4: \texttt{odd\_n\_edge\_parity\_switching\_invariant}).
+By Theorem~\ref{thm:newton}(1)(b), $\chi_A(x) = (x - \lambda_0)Q(x)$ in $\Z_2[x]$ with $\lambda_0 = N + 4\delta$, $\delta \in \Z_2$, $\delta \equiv |E| \pmod 2$, and all $N - 1$ roots $\lambda_1, \dots, \lambda_{N-1}$ of $Q$ lying in $2\overline{\Z}_2$.
+Expand $\lambda_0^k - N^k = \sum_{r=1}^k \binom{k}{r} N^{k-r} (4\delta)^r$ in $\Z_2$. The $r = 1$ term is $4k N^{k-1} \delta$, which satisfies $4k N^{k-1} \delta \equiv 2^{2 + v_2(k)} |E| \pmod{2^{3 + v_2(k)}}$ because $N$ is odd and $k/2^{v_2(k)}$ is odd. For every $r \ge 2$, using $r\binom{k}{r} = k\binom{k-1}{r-1}$,
+\[
+  v_2\!\left(\binom{k}{r} 4^r\right) \;=\; v_2(k) + v_2\!\left(\binom{k-1}{r-1}\right) + 2r - v_2(r) \;\ge\; v_2(k) + 3,
+\]
+since $2r - v_2(r) \ge 3$ for all $r \ge 2$ (Lean~4: \texttt{lte\_z2\_higher\_terms\_strict}). Hence
+\begin{equation}\label{eq:lte-lam0}
+  \lambda_0^k - N^k \;\equiv\; 2^{2 + v_2(k)} |E| \pmod{2^{3 + v_2(k)}} \qquad \forall\, k \ge 1.
+\end{equation}
+For the remainder $q_k \coloneqq \sum_{i=1}^{N-1} \lambda_i^k \in \Z_2$, each $\lambda_i \in 2\overline{\Z}_2$ implies $v_2(q_k) \ge k$. Whenever $k = 3$ or $k \ge 5$, we have $k \ge 3 + v_2(k)$ (Lean~4: \texttt{odd\_n\_remainder\_vanishes\_threshold}), so $q_k \equiv 0 \pmod{2^{3 + v_2(k)}}$, and adding~\eqref{eq:lte-lam0} proves~\eqref{eq:odd-lock} for $k = 3$ and all $k \ge 5$. For the lone remaining exponent $k = 4$, Newton's identities for $\chi_A$ (with $e_1 = N$, $e_2 = 0$, $e_3 = 4a$, $e_4 = 8b$ by Theorem~\ref{thm:newton}(1)(b)) give $\Tr(A^3) - N^3 = 3e_3 = 12a$ (so $a \equiv |E| \pmod 2$) and
+\[
+  \Tr(A^4) - N^4 \;=\; 4N e_3 - 4e_4 \;=\; 16(Na - 2b) \;\equiv\; 16a \;\equiv\; 16|E| \pmod{32}
+\]
+(Lean~4: \texttt{newton\_seidel\_s3\_s4}, \texttt{odd\_n\_newton\_locks\_s3\_s4}), completing~\eqref{eq:odd-lock} for all $k \ge 3$.
+
+\emph{(c) Even-$N$ $2$-adic law and power-of-$2$ locked parity~\eqref{eq:even-lock}.}
+Let $N = 2m$ be even. By Theorem~\ref{thm:newton}(1)(a), $P_A(u) = 2^{-N}\chi_A(2u) \in \Z[u]$ is monic with $\tilde{e}_1 = m$ and $\tilde{e}_2 = 0$, so $c_k \coloneqq (\Tr(A^k) - N^k)/2^k = s_k(P_A) - m^k \in \Z$ for every $k \ge 1$, giving $2^k \mid (\Tr(A^k) - N^k)$. At $k = 4$, Newton's identities on $P_A(u)$ give the exact identity
+\[
+  s_4(P_A) - m^4 \;=\; 4m\tilde{e}_3 - 4\tilde{e}_4 \;\implies\; \Tr(A^4) - N^4 \;=\; 64(m\tilde{e}_3 - \tilde{e}_4)
+\]
+(Lean~4: \texttt{even\_n\_quartic\_exact\_div64}), proving $64 \mid (\Tr(A^4) - N^4)$ and the middle equality of~\eqref{eq:even-lock}. For every $a \ge 3$, applying~\eqref{eq:zarelua} to the companion matrix of $P_A$ gives $s_{2^a}(P_A) \equiv s_{2^{a-1}}(P_A) \pmod{2^a}$, while $m^{2^a} \equiv m^{2^{a-1}} \pmod{2^a}$ holds for every integer $m$ (for odd $m$, $v_2(m^{2^{a-1}} - 1) = a + 1 > a$; for even $m$, $v_2(m^{2^{a-1}}) \ge 2^{a-1} \ge a$ by Lean~4: \texttt{witt\_pow2\_ge\_exp}). Since $2^a \ge 8$ for all $a \ge 3$, induction gives $c_{2^a} \equiv c_4 \pmod 8$, hence $4 \mid c_{2^a}$ (so $2^{2^a + 2} \mid (\Tr(A^{2^a}) - N^{2^a})$) and $c_{2^a}/4 \equiv c_4/4 \pmod 2$ for all $a \ge 2$. Finally, expanding $\Tr((J_N - 2M)^4)$ directly yields
+\[
+  \Tr(A^4) - N^4 \;=\; -16N^2|E| + 16NS_2^{\deg} + 32|E|^2 - 64W + 16\Tr(M^4).
+\]
+Writing $\Tr(M^4) = \sum_{i,j} (M^2)_{ij}^2 = S_2^{\deg} + 2\sum_{i < j} (M^2)_{ij} + 4\sum_{i < j}\binom{(M^2)_{ij}}{2}$, noting that $2\sum_{i<j}(M^2)_{ij} = S_2^{\deg} - 2|E|$ and that $\sum_{i<j}\binom{(M^2)_{ij}}{2} = 2\,\#\{C_4 \subseteq G_M\}$ is always even (since every $4$-cycle has two pairs of opposite vertices), we obtain $16\Tr(M^4) + 32|E|^2 \equiv 32 S_2^{\deg} + 32|E|(|E|-1) \pmod{128}$. Dividing by $64$ with $N = 2m$ proves the final congruence in~\eqref{eq:even-lock}.
+
+\medskip
+\noindent\textbf{Part II: Exact Sharpness for All $k \ge 3$ via Three Closed-Form Witness Families.}
+
+\emph{(1) Odd-$N$ $2$-adic sharpness for all $k \ge 3$ via $A_{3, K_2}$.}
+Take $N = 3$ and $M = K_2$ (one edge). Then $A_{3, K_2} = \begin{psmallmatrix} 1 & -1 & 1 \\ -1 & 1 & 1 \\ 1 & 1 & 1 \end{psmallmatrix}$ has exact eigenvalues $\{2, 2, -1\}$, so
+\[
+  \Tr(A_{3, K_2}^k) - 3^k \;=\; 2^{k+1} + (-1)^k - 3^k \qquad \forall\, k \ge 3.
+\]
+For odd $k \ge 3$, $3^k + 1 \equiv 4 \pmod 8$ while $2^{k+1} \equiv 0 \pmod{16}$, so $v_2 = 2 = 2 + v_2(k)$ (Lean~4: \texttt{real\_odd\_witness\_all\_odd\_k}). For even $k \ge 4$, lifting-the-exponent gives $v_2(3^k - 1) = v_2(3^2 - 1) + v_2(k) - 1 = 2 + v_2(k) < k + 1$ (since $k \ge 4 \implies k + 1 > 2 + v_2(k)$), so $v_2(2^{k+1} + 1 - 3^k) = 2 + v_2(k)$ for every $k \ge 3$.
+
+\emph{(2) Even-$N$ $2$-adic sharpness for all $k \ge 3$ via $A_{4, K_3}$ and $M_t = P_{2t+1} \sqcup P_{2t-1}$.}
+For $k = 2^a$ ($a \ge 2$), take $N = 4$ and $M = K_3$ ($m = 2$, $P_A(u) = u^4 - 2u^3 + 2u - 1$, so $\tilde{e}_3 = -2$, $\tilde{e}_4 = -1$). By~\eqref{eq:even-lock}, $c_4/4 = m\tilde{e}_3 - \tilde{e}_4 = -3$ is odd (Lean~4: \texttt{real\_even\_pow2\_witness\_a4\_k3}), whence $c_{2^a}/4$ is odd and $v_2(\Tr(A_{4, K_3}^{2^a}) - 4^{2^a}) = 2^a + 2$ for every $a \ge 2$.
+
+For any $k \ge 3$ not a power of $2$, write $k = 2^b r$ with $b \ge 0$ and $r = 2t + 1 \ge 3$ odd ($t \ge 1$). Consider the disjoint union of two paths $M_t \coloneqq P_{2t+1} \sqcup P_{2t-1}$ on $N = 4t$ vertices ($m = 2t$ even). Let $N(s, w)$ denote the number of walks of length $s$ on $\Z$ whose visited vertices have span $\max v_i - \min v_i = w$ and minimum $0$; then $\sum_{w=0}^s N(s, w) = 2^s$ and $N(s, s) = 2$ (the two monotone walks). Translating each span-$w$ walk inside $P_L$ gives $W_s(P_L) = \sum_{w=0}^{\min(s, L-1)} (L - w) N(s, w)$. Setting $L = 2t - 1$ (so $L + 2 = 2t + 1$):
+\begin{itemize}
+  \item For $1 \le s \le 2t - 1 = L$: every term with $w \le L$ has difference $(L + 2 - w) - (L - w) = 2$ (and at $s = L$, $w = L$ has coefficient $2$ in $P_{L+2}$ and $0$ in $P_L$), so $W_s(P_{2t+1}) - W_s(P_{2t-1}) = 2 \sum_{w=0}^s N(s, w) = 2^{s+1} \equiv 0 \pmod 4$ (Lean~4: \texttt{path\_span\_diff\_subcritical}).
+  \item At $s = 2t = L + 1$: the $w = L + 1$ term contributes $1 \cdot N(2t, 2t) = 2$ while all $w \le L$ contribute $2$, so $W_{2t}(P_{2t+1}) - W_{2t}(P_{2t-1}) = 2(2^{2t} - 2) + 2 = 2^{2t+1} - 2 \equiv 2 \pmod 4$ (Lean~4: \texttt{path\_span\_diff\_critical\_mod4}).
+\end{itemize}
+Since both $W_s(P_{2t+1})$ and $W_s(P_{2t-1})$ are even by Lemma~\ref{lem:walk-parity}, their sum $W_s(M_t) = W_s(P_{2t+1}) + W_s(P_{2t-1})$ is congruent to their difference modulo $4$ (Lean~4: \texttt{even\_sum\_equiv\_diff\_mod4}). Therefore, in $\F_2[[u]]$, $\widehat{W}_{M_t}(u) \equiv u^{2t+1} + O(u^{2t+2}) = u^r + O(u^{r+1}) \pmod 2$. Taking $-u\frac{d}{du}\log$ of~\eqref{eq:real-u} with $m = 2t \equiv 0 \pmod 2$ yields
+\[
+  \sum_{j=1}^\infty c_j(A_{M_t}) u^j \;\equiv\; \sum_{j=1}^\infty \Tr(M_t^j) u^j + \frac{u \widehat{W}_{M_t}'(u)}{1 + \widehat{W}_{M_t}(u)} \;\equiv\; r u^r + O(u^{r+1}) \;\equiv\; u^r + O(u^{r+1}) \pmod 2,
+\]
+because $\Tr(M_t^j) = 0$ for every odd $j$ ($M_t$ is bipartite) and $r$ is odd. Thus $c_r(A_{M_t}) \equiv 1 \pmod 2$. Finally, by the Frobenius endomorphism on $\F_2$, $c_{2^b r}(A_{M_t}) = s_{2^b r}(P_{A_{M_t}}) - m^{2^b r} \equiv (s_r(P_{A_{M_t}}) - m^r)^{2^b} \equiv c_r(A_{M_t}) \equiv 1 \pmod 2$, proving $v_2(\Tr(A_{M_t}^k) - (4t)^k) = k$ for every non-power-of-$2$ exponent $k = 2^b r \ge 3$.
+
+\emph{(3) Odd-prime sharpness for all $k \ge 3$ and both parities of $N$ via $C_m \sqcup C_L$.}
+Let $p$ be an odd prime and write $k = p^a m$ with $a \ge 0$ and $p \nmid m$.
+\begin{itemize}
+  \item \emph{Case $m \ge 3$ (proving $p \nmid g_{\mathrm{odd}}(k)$ and $p \nmid g_{\mathrm{even}}(k)$):} Since $p$ is odd, we may choose $L > m$ of either parity such that $N \coloneqq m + L \equiv 0 \pmod p$, achieving both odd and even $N$. Let $M = C_m \sqcup C_L$, a $2$-regular graph on $N$ vertices. Because $\mathbf{1}$ is an eigenvector of $A = J_N - 2M$ with eigenvalue $N - 4$ and $A|_{\mathbf{1}^\perp} = -2M|_{\mathbf{1}^\perp}$, we have
+  \[
+    \Tr(A^m) - N^m \;=\; (N - 4)^m - (-4)^m + (-2)^m\Tr(M^m) - N^m \;\equiv\; (-2)^m \Tr(M^m) \pmod p.
+  \]
+  Since $L > m$, no closed $m$-walk in $C_L$ wraps around the cycle: if $m$ is odd, $\Tr(C_L^m) = 0$ and $\Tr(C_m^m) = 2m$; if $m$ is even, $\Tr(C_L^m) = L\binom{m}{m/2}$ and $\Tr(C_m^m) = m\binom{m}{m/2} + 2m$, so $\Tr(M^m) = N\binom{m}{m/2} + 2m \equiv 2m \pmod p$ in \emph{both} cases (Lean~4: \texttt{cycle\_union\_mod\_p\_cancellation}). By~\eqref{eq:zarelua}, $\Tr(A^k) - N^k \equiv \Tr(A^m) - N^m \equiv (-2)^m \cdot 2m \not\equiv 0 \pmod p$.
+  \item \emph{Case $m \in \{1, 2\}$, $a \ge 1$ (proving $p^2 \nmid g_{\mathrm{odd}}(k)$ and $p^2 \nmid g_{\mathrm{even}}(k)$):} Set $q_0 \coloneqq m p \in \{p, 2p\}$ and choose $L > q_0$ of either parity with $N \coloneqq q_0 + L \equiv 0 \pmod{p^2}$. On $M = C_{q_0} \sqcup C_L$, $p^2 \mid N$ implies $(N - 4)^{q_0} - (-4)^{q_0} \equiv q_0 (-4)^{q_0-1} N \equiv 0 \pmod{p^2}$ and $N^{q_0} \equiv 0 \pmod{p^2}$, while $\Tr(M^{q_0}) = 2q_0$ (if $q_0 = p$) or $N\binom{2p}{p} + 2q_0 \equiv 2q_0 \pmod{p^2}$ (if $q_0 = 2p$). By~\eqref{eq:zarelua}, $\Tr(A^k) - N^k \equiv \Tr(A^{q_0}) - N^{q_0} \equiv (-2)^{q_0} \cdot 2 m p \not\equiv 0 \pmod{p^2}$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:real-tower}.
+\end{proof}
+
+\section{Complex Seidel Trace Towers over \texorpdfstring{$\Z[\omega]$}{Z[omega]} and \texorpdfstring{$\Z[i]$}{Z[i]}}
+\label{sec:complex-tower}
+
+Theorem~\ref{thm:newton}(2)--(3) immediately generates exact $p$-adic trace towers for Hermitian complex Seidel matrices over $\Z[\omega]$ ($\mu_3$) and $\Z[i]$ ($\mu_4$), exhibiting two phenomena absent from the real case: a slope-$1/3$ floor law $\lfloor k/3 \rfloor + 1$ for $3 \mid N$ Eisenstein matrices, and a sharp crossover at $k = 4$ for odd-$N$ Gaussian matrices.
+
+\begin{theorem}[{Complex Seidel Trace Towers over $\Z[\omega]$ and $\Z[i]$}]
+\label{thm:complex-tower}
+For every integer $k \ge 3$:
+\begin{enumerate}
+  \item \textbf{Eisenstein Seidel matrices ($\mu_3 = \{1, \omega, \omega^2\} \subset \Z[\omega]$):}
+  \begin{enumerate}
+    \item If $3 \nmid N$, then $v_3(\Tr(A^k) - N^k) \ge 1 + v_3(k)$ for every $A \in \mathcal{S}_N(\mu_3)$, and \emph{equality holds for every $k \ge 3$} on the single $4 \times 4$ single-$\omega$-edge matrix with $\chi_A(x) = x(x^3 - 4x^2 + 6)$.
+    \item If $3 \mid N$, then $v_3(\Tr(A^k) - N^k) \ge \lfloor k/3 \rfloor + 1$ for every $A \in \mathcal{S}_N(\mu_3)$. (Sharpness is attained for all $3 \le k \le 60$ by the pair consisting of the $3 \times 3$ single-$\omega$-edge matrix $\chi_A(x) = x^3 - 3x^2 + 3$ and the $6 \times 6$ two-disjoint-$\omega$-edges matrix $\chi_A(x) = x(x^5 - 6x^4 + 24x^2 - 9x - 18)$.)
+  \end{enumerate}
+  \item \textbf{Gaussian Seidel matrices ($\mu_4 = \{\pm 1, \pm i\} \subset \Z[i]$):}
+  \begin{enumerate}
+    \item If $N$ is even, then for every $A \in \mathcal{S}_N(\mu_4)$,
+    \begin{equation}\label{eq:gauss-even-tower}
+      v_2(\Tr(A^k) - N^k) \;\ge\;
+      \begin{cases}
+        \dfrac{k}{2} + 2 & \text{if } k = 2^a \ (a \ge 2),\\[6pt]
+        \left\lfloor \dfrac{k}{2} \right\rfloor + 1 & \text{otherwise.}
+      \end{cases}
+    \end{equation}
+    \item If $N$ is odd, then for every $A \in \mathcal{S}_N(\mu_4)$,
+    \begin{equation}\label{eq:gauss-odd-tower}
+      v_2(\Tr(A^k) - N^k) \;\ge\;
+      \begin{cases}
+        1 & \text{if } k \ge 3 \text{ is odd},\\
+        3 & \text{if } k = 4,\\
+        2 + v_2(k) & \text{if } k \ge 6 \text{ is even},
+      \end{cases}
+    \end{equation}
+    where the unique dip at $k = 4$ ($3 < 2 + v_2(4) = 4$) arises from the exact crossover between lifting-the-exponent on $\lambda_0$ and the slope-$1/2$ Newton bound $\lfloor k/2 \rfloor + 1$. Equality holds on the $3 \times 3$ single-$i$-edge matrix $\chi_A(x) = (x - 1)(x^2 - 2x - 2)$ for all odd $k \ge 3$, $k = 4$, and all $k \equiv 2 \pmod 4$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1)(a).} Let $3 \nmid N$. By Theorem~\ref{thm:newton}(3)(a), $\chi_A(x) = (x - \lambda_0)Q(x)$ in $\Z_3[x]$ with $\lambda_0 \in \Z_3$ a $3$-adic unit and all $N - 1$ roots $\lambda_i$ of $Q$ satisfying $v_3(\lambda_i) \ge 1/2$. Since $e_1(A) = N$ and $q_1 = \sum_{i=1}^{N-1} \lambda_i \in \Z_3$ has $v_3(q_1) \ge 1/2$ (hence $v_3(q_1) \ge 1$), we have $\lambda_0 = N - q_1 \equiv N \pmod 3$. By lifting-the-exponent in $\Z_3$ ($p = 3$ odd), $v_3(\lambda_0^k - N^k) \ge v_3(\lambda_0 - N) + v_3(k) \ge 1 + v_3(k)$ for all $k \ge 1$. For the remainder $q_k = \sum_{i=1}^{N-1} \lambda_i^k \in \Z_3$, each $\lambda_i$ has $v_3(\lambda_i) \ge 1/2$, so $v_3(q_k) \ge \lceil k/2 \rceil$; moreover, for $k = 3$ ($v_3(q_3) \ge 2$) and $k \ge 4$, one has $\lceil k/2 \rceil \ge 1 + v_3(k)$ (for $k = 3, 4, 5, 6, 9$: $2 \ge 2, 2 \ge 1, 3 \ge 1, 3 \ge 2, 5 \ge 3$, and for $k \ge 10$, $k/2 > 1 + \log_3 k$). Hence $v_3(\Tr(A^k) - N^k) \ge 1 + v_3(k)$ for all $k \ge 3$.
+
+For exact sharpness across \emph{all} $k \ge 3$, consider the $4 \times 4$ Eisenstein matrix with $A_{12} = \omega$, $A_{21} = \omega^2$, and all other entries $1$, whose characteristic polynomial is $x\,f(x)$ with $f(x) = x^3 - 4x^2 + 6$. Since $f(4) = 6 \equiv 0 \pmod 3$ with $9 \nmid 6$ and $f'(4) = 16 \equiv 1 \pmod 3$ (Lean~4: \texttt{eisenstein\_n4\_hensel\_witness}), Hensel's lemma gives a unique root $\lambda_0 \in \Z_3$ with $\lambda_0 \equiv 7 \pmod 9$, so $v_3(\lambda_0 - 4) = 1$ exactly. By LTE in $\Z_3$, $v_3(\lambda_0^k - 4^k) = 1 + v_3(k)$ for every $k \ge 1$. Meanwhile, the quadratic cofactor $g(x) = f(x)/(x - \lambda_0) = x^2 - t_1 x + t_2 \in \Z_3[x]$ has $t_1 = 4 - \lambda_0 \in 3\Z_3$ and $t_2 = \lambda_0(\lambda_0 - 4) \in 3\Z_3$. From $q_1 = t_1 \in 3\Z_3$, $q_2 = t_1^2 - 2t_2 \in 3\Z_3$, $q_3 = t_1^3 - 3t_1 t_2 \in 27\Z_3$, and the recurrence $q_k = t_1 q_{k-1} - t_2 q_{k-2}$, induction on $k \ge 3$ immediately gives $v_3(q_k) \ge \lfloor (k + 1)/2 \rfloor + 1$ ($k = 3$: $v_3(q_3) \ge 3$; $k = 4$: $v_3(q_4) \ge \min(1+3, 1+1) = 2$; and for $k \ge 5$, $\min(1 + \lfloor k/2\rfloor + 1,\; 1 + \lfloor (k-1)/2\rfloor + 1) \ge \lfloor(k+1)/2\rfloor + 1$). Since $\lfloor (k + 1)/2 \rfloor + 1 > 1 + v_3(k)$ for every $k \ge 3$ (direct check for $3 \le k \le 9$, and $k/2 > \log_3 k$ for $k \ge 10$), the $\lambda_0$ term strictly dominates and $v_3(\Tr(A^k) - 4^k) = 1 + v_3(k)$ for \emph{every} $k \ge 3$.
+
+\emph{Proof of (1)(b).} Let $3 \mid N$. By Theorem~\ref{thm:newton}(3)(b), every root $\lambda_i$ of $\chi_A$ satisfies $v_3(\lambda_i) \ge 1/3$, so $\Tr(A^k) \in \Z$ satisfies $v_3(\Tr(A^k)) \ge \lceil k/3 \rceil$, and $v_3(N^k) \ge k \ge \lfloor k/3 \rfloor + 1$ for all $k \ge 3$. Since $\lceil k/3 \rceil = \lfloor k/3 \rfloor + 1$ whenever $3 \nmid k$, it remains only to treat $k = 3m$ ($m \ge 1$), where we must show $v_3(\Tr(A^{3m})) \ge m + 1$. Factor $\chi_A(x) = F_3(x) H(x)$ in $\Z_3[x]$, where $F_3$ carries \emph{precisely} the roots of $\chi_A$ of exact $3$-adic valuation $1/3$, and $H$ carries all remaining roots (each satisfying the \emph{strict} inequality $v_3(\lambda) > 1/3$). By Theorem~\ref{thm:newton}(3)(b), the defect bound~\eqref{eq:newton-defect} forces $\deg(F_3) \in \{0, 3\}$. For $H$, every root $\lambda$ has $v_3(\lambda^{3m}) = 3m\,v_3(\lambda) > m$, so the power sum $s_{3m}(H) \in \Z_3$ has $3$-adic valuation strictly greater than $m$ and hence (being an element of $\Z_3$) satisfies $v_3(s_{3m}(H)) \ge m + 1$ for every $m \ge 1$. If $\deg(F_3) = 0$, we are done. Otherwise $\deg(F_3) = 3$, and its slope-$1/3$ Newton segment implies $e_1(F_3), e_2(F_3), e_3(F_3) \in 3\Z_3$. Write $e_3(F_3) = 3c$ ($c \in \Z_3$); then each root $\alpha_i$ of $F_3$ satisfies $\alpha_i^3 = e_1(F_3)\alpha_i^2 - e_2(F_3)\alpha_i + 3c = 3(c + \eta_i)$ with $v_3(\eta_i) \ge 1/3$. Consequently,
+\[
+  s_{3m}(F_3) \;=\; \sum_{i=1}^3 3^m(c + \eta_i)^m \;=\; 3^m \Bigl(3 c^m + \sum_{r=1}^m \binom{m}{r} c^{m-r} \sum_{i=1}^3 \eta_i^r\Bigr).
+\]
+Each symmetric sum $\sum_{i=1}^3 \eta_i^r$ lies in $\Z_3$ and has $3$-adic valuation $\ge r/3 > 0$, hence is divisible by $3$ in $\Z_3$. Therefore $3^{m+1} \mid s_{3m}(F_3)$, proving $v_3(\Tr(A^k) - N^k) \ge \lfloor k/3 \rfloor + 1$ for every $k \ge 3$ (Lean~4: \texttt{eisenstein\_trace\_floor\_bound}).
+
+\emph{Proof of (2)(a).} Let $N = 2m$ be even and $A \in \mathcal{S}_N(\mu_4)$. By Theorem~\ref{thm:newton}(2)(a), $v_2(\lambda_i) \ge 1/2$ for all roots $\lambda_i$ of $\chi_A$, so $v_2(\Tr(A^k)) \ge \lceil k/2 \rceil$ (and $v_2(N^k) \ge k \ge \lfloor k/2 \rfloor + 1$ for $k \ge 3$). When $k$ is odd, $\lceil k/2 \rceil = \lfloor k/2 \rfloor + 1$, giving~\eqref{eq:gauss-even-tower} immediately.
+
+When $k = 2r$ is even ($r \ge 2$), consider the polynomial $\chi_{A^2}(y)$ defined by $\chi_{A^2}(x^2) = \chi_A(x)\chi_A(-x)$ (since $N$ is even). Its elementary symmetric coefficients satisfy the exact identity
+\[
+  e_t(A^2) \;=\; e_t(A)^2 + 2\sum_{j=1}^{t} (-1)^j e_{t-j}(A)\,e_{t+j}(A) \qquad (1 \le t \le N),
+\]
+with $e_s(A) = 0$ for $s > N$. Since $v_2(e_s(A)) \ge \lceil s/2 \rceil$ by Theorem~\ref{thm:newton}(2)(a), we have $v_2(e_t(A^2)) \ge t$ for all $t$, so $Q(w) \coloneqq 2^{-N}\chi_{A^2}(2w) \in \Z[w]$ is monic with $\Tr(A^{2r}) = 2^r s_r(Q)$. Moreover, whenever $t = 2u + 1$ is \emph{odd}:
+\begin{itemize}
+  \item $v_2(e_t(A)^2) \ge 2\lceil t/2 \rceil = 2(u + 1) = t + 1$;
+  \item for every $1 \le j \le t$, $t - j$ and $t + j$ have the same parity, so $\lceil (t-j)/2 \rceil + \lceil (t+j)/2 \rceil \ge t$, and the leading factor of $2$ gives $v_2(2 e_{t-j}(A)e_{t+j}(A)) \ge t + 1$.
+\end{itemize}
+Thus $e_t(Q) = e_t(A^2)/2^t \equiv 0 \pmod 2$ for \emph{every odd index $t$}. Consequently $Q(w) \equiv R(w^2) \pmod 2$ is a polynomial in $w^2$ over $\F_2$, so over $\overline{\F}_2$ its roots occur in repeated pairs, forcing $s_r(Q) \equiv 0 \pmod 2$ for \emph{every} $r \ge 1$. Hence $2^{r+1} \mid \Tr(A^{2r})$, proving $v_2(\Tr(A^k) - N^k) \ge \lfloor k/2 \rfloor + 1$ for all even $k \ge 4$.
+
+Finally, at $k = 4$, Newton's identities on $\chi_A$ with $e_1 = N = 2m$, $e_2 = 0$, $4 \mid e_3$, $4 \mid e_4$ (Theorem~\ref{thm:newton}(2)(a)) give $\Tr(A^4) - N^4 = 4N e_3 - 4 e_4 = 8m e_3 - 4e_4 \equiv 0 \pmod{16}$, i.e.\ $4 \mid (s_2(Q) - (2m^2)^2)$. For every $a \ge 3$, applying~\eqref{eq:zarelua} to the monic integer polynomial $Q(w) \in \Z[w]$ gives $s_{2^{a-1}}(Q) \equiv s_{2^{a-2}}(Q) \pmod{2^{a-1}}$ (with $2^{a-1} \ge 4$), while $(2m^2)^{2^{a-1}} \equiv (2m^2)^2 \equiv 0 \pmod 4$. By induction, $s_{2^{a-1}}(Q) - (2m^2)^{2^{a-1}} \equiv s_2(Q) - (2m^2)^2 \equiv 0 \pmod 4$; multiplying by $2^{2^{a-1}}$ yields $v_2(\Tr(A^{2^a}) - N^{2^a}) \ge 2^{a-1} + 2 = k/2 + 2$ for every $a \ge 2$.
+
+\emph{Proof of (2)(b).} Let $N$ be odd and $A \in \mathcal{S}_N(\mu_4)$. By Theorem~\ref{thm:newton}(2)(b), $\chi_A(x) = (x - \lambda_0)Q(x)$ in $\Z_2[x]$ with $\lambda_0 \equiv N \pmod 2$ and all $N - 1$ roots $\lambda_1, \dots, \lambda_{N-1}$ of $Q$ satisfying $v_2(\lambda_i) \ge 1/2$, whence $q_k = \sum_{i=1}^{N-1} \lambda_i^k \in \Z_2$ satisfies $v_2(q_k) \ge \lceil k/2 \rceil$ for every $k \ge 1$.
+\begin{itemize}
+  \item If $k \ge 3$ is odd: $v_2(\lambda_0^k - N^k) \ge v_2(\lambda_0 - N) \ge 1$ and $v_2(q_k) \ge \lceil k/2 \rceil \ge 2$, giving $v_2 \ge 1$.
+  \item If $k = 4$: Newton's identities on $\chi_A$ with $e_1 = N$, $e_2 = 0$, $2 \mid e_3$, $4 \mid e_4$ (Theorem~\ref{thm:newton}(2)(b)) give $\Tr(A^4) - N^4 = 4N e_3 - 4e_4 \equiv 0 \pmod 8$, giving $v_2 \ge 3$.
+  \item If $k \ge 6$ is even: since $\lambda_0$ and $N$ are both odd, one of $\lambda_0 - N$ and $\lambda_0 + N$ is divisible by $4$ and the other by $2$, so $v_2(\lambda_0^2 - N^2) \ge 3$, whence LTE gives $v_2(\lambda_0^k - N^k) = v_2(\lambda_0^2 - N^2) + v_2(k) - 1 \ge 2 + v_2(k)$. For every even $k \ge 6$ with $k \neq 8$, we already have $v_2(q_k) \ge k/2 \ge 2 + v_2(k)$ (direct check at $k = 6, 10, 12, 14, 16$, and $k/2 \ge 2 + \log_2 k$ for $k \ge 16$; Lean~4: \texttt{gaussian\_odd\_crossover} checks the sharper bound $k/2 + 1 \ge 2 + v_2(k)$ for all even $k \ge 6$). At the sole remaining exponent $k = 8$, define $P_Q(w) \coloneqq 2^{-(N-1)}\prod_{i=1}^{N-1}(2w - \lambda_i^2) \in \Z_2[w]$ (monic since $v_2(\lambda_i^2) \ge 1$). Because $\lambda_0$ and $N$ are both odd, $q_2 = \Tr(A^2) - \lambda_0^2 = N^2 - \lambda_0^2 \equiv 0 \pmod 8$, so $s_1(P_Q) = q_2 / 2 \equiv 0 \pmod 4$ is even; by Frobenius modulo $2$ on $\Z_2[w]$, $s_4(P_Q) \equiv s_1(P_Q)^4 \equiv 0 \pmod 2$, whence $q_8 = 16 s_4(P_Q) \equiv 0 \pmod{32}$, i.e.\ $v_2(q_8) \ge 5 = 2 + v_2(8)$.
+\end{itemize}
+Finally, the $3 \times 3$ single-$i$-edge matrix has $\chi_A(x) = x^3 - 3x^2 + 2 = (x - 1)(x^2 - 2x - 2)$ (Lean~4: \texttt{gaussian\_n3\_witness\_factorization}), whose roots $\{1, 1 + \sqrt{3}, 1 - \sqrt{3}\}$ give $\Tr(A^k) - 3^k = (1 - 3^k) + \bigl((1+\sqrt{3})^k + (1-\sqrt{3})^k\bigr)$ with exact valuations $1$ ($k$ odd), $3$ ($k = 4$), and $3 = 2 + v_2(k)$ ($k \equiv 2 \pmod 4$).
+\end{proof}
+
+\section{Self-Contained Quartic (\texorpdfstring{$r = 4$}{r = 4}) and \texorpdfstring{$2$}{2}-Adic Lattice Obstructions for Real Equiangular Lines}
+\label{sec:quartic}
+
+We now apply Theorems~\ref{thm:newton} and~\ref{thm:real-tower} to derive finite-dimensional upper bounds on $N_\alpha(d)$ that strictly improve both the Cauchy--Schwarz and Rayleigh second-moment bounds as well as the mod-$12$ / mod-$24$ cubic-trace filters. To keep the paper completely self-contained, we first record the three elementary spectral tools we use.
+
+\begin{proposition}[Self-Contained Second-Moment and Monotonicity Tools]
+\label{prop:tools}
+Let $\mu > 2$ be a totally real algebraic integer of degree $m = [\Q(\mu):\Q] \ge 1$ with minimal polynomial $Q_\mu \in \Z[x]$ and power sums $T_j \coloneqq \sum_{\sigma} \sigma(\mu)^j \in \Z$ ($j \ge 1$). Suppose $A \in \mathcal{S}_N(\mu_2)$ realizes $N > d$ equiangular lines in $\R^d$ at angle $\alpha = 1/(\mu - 1)$, so $\mu$ is an eigenvalue of $A$ of exact multiplicity $\ell \ge N - d \ge 1$. Set $r \coloneqq N - m\ell \ge 0$, $S_1 \coloneqq N - \ell T_1$, and $S_2 \coloneqq N^2 - \ell T_2$. Then:
+\begin{enumerate}
+  \item \textbf{Forbidden-Gap Monotonicity:} If no realization at angle $\alpha$ exists with $N_0$ lines in $\R^d$, then $N_\alpha(d) \le N_0 - 1$.
+  \item \textbf{Galois Cauchy--Schwarz:} $F_\mu(N, \ell) \coloneqq r S_2 - S_1^2 \ge 0$ (and if $r = 0$, $S_1 = S_2 = 0$).
+  \item \textbf{Galois--Rayleigh upper-moment bound:} If $r \ge 2$, then
+  \[
+    E_\mu(N, \ell) \;\coloneqq\; r(r - 1)\mu^2 - 2(r - 1)S_1\mu + S_1^2 - S_2 \;\ge\; 0.
+  \]
+  \item \textbf{$2$-Adic Newton lattice on the remainder polynomial:} Whenever $Q_\mu(x) \in 2^m \Z[x/2]$, the monic integer remainder polynomial $f(x) \coloneqq \chi_A(x)/Q_\mu(x)^\ell = x^r - e_1 x^{r-1} + e_2 x^{r-2} - \dots + (-1)^r e_r \in \Z[x]$ satisfies $e_1 = S_1$, $e_2 = (S_1^2 - S_2)/2$, and
+  \begin{equation}\label{eq:rem-lattice}
+    \begin{cases}
+      2^j \mid e_j & \forall\, 1 \le j \le r \quad \text{if } N \text{ is even},\\
+      2^{j-1} \mid e_j & \forall\, 1 \le j \le r \quad \text{if } N \text{ is odd}.
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Deleting any single line from a system of $N > N_0$ equiangular lines in $\R^d$ at angle $\alpha$ yields $N - 1$ lines at the same angle; iterating down to $N_0$ yields a contradiction.
+(2) Since $Q_\mu^\ell \mid \chi_A$, the $r$ remaining real eigenvalues $\lambda_1, \dots, \lambda_r \le \mu$ of $A$ have $\sum \lambda_i = S_1$ and $\sum \lambda_i^2 = S_2$; Cauchy--Schwarz gives $S_1^2 \le r S_2$.
+(3) Set $y_i \coloneqq \mu - \lambda_i \ge 0$ ($i = 1, \dots, r$). Then $\sum y_i = r\mu - S_1 \ge 0$ and $\sum y_i^2 = r\mu^2 - 2S_1\mu + S_2$. Because $y_i \ge 0$, we have $\sum y_i^2 \le (\sum y_i)^2$, i.e.\ $(\sum y_i)^2 - \sum y_i^2 = E_\mu(N, \ell) \ge 0$.
+(4) Since $Q_\mu \in 2^m \Z[x/2]$, all $m\ell$ roots of $Q_\mu^\ell$ in $\overline{\Q}_2$ satisfy $v_2(\beta) \ge 1$. By Theorem~\ref{thm:newton}(1), all $r$ roots of $f = \chi_A/Q_\mu^\ell$ satisfy $v_2(\lambda) \ge 1$ when $N$ is even, and at most one root of $f$ has $v_2(\lambda) = 0$ (with the other $r - 1$ satisfying $v_2 \ge 1$) when $N$ is odd. Expressing $e_j$ as the $j$-th elementary symmetric polynomial in the roots of $f$ yields~\eqref{eq:rem-lattice}.
+\end{proof}
+
+When $r = 4$, $f(x) = x^4 - e_1 x^3 + e_2 x^2 - e_3 x + e_4 \in \Z[x]$ has two unknown integers $(e_3, e_4)$ once $(e_1, e_2) = (S_1, (S_1^2 - S_2)/2)$ are fixed. Setting $b = -e_1$, $c = e_2$, $d = -e_3$, $e = e_4$, a monic real quartic has four real roots (counting multiplicity) all $\le \mu$ only if:
+(i) $f'(x) = 4x^3 + 3bx^2 + 2cx + d$ has three real roots $\le \mu$, forcing $\disc(f') = -432 e_3^2 + (432 e_1 e_2 - 108 e_1^3) e_3 + (36 e_1^2 e_2^2 - 128 e_2^3) \ge 0$ and $f'(\mu) \ge 0$;
+(ii) the quartic discriminant satisfies $\Delta_4(b, c, d, e) \ge 0$ together with the standard real-root signs $P = 8c - 3b^2 \le 0$ and $D = 64e - 16c^2 + 16b^2 c - 16bd - 3b^4 \le 0$;
+(iii) $f(\mu) \ge 0$; and
+(iv) $(e_3, e_4)$ lies in the $2$-adic Newton lattice~\eqref{eq:rem-lattice} ($8 \mid e_3, 16 \mid e_4$ for even $N$; $4 \mid e_3, 8 \mid e_4$ for odd $N$) and satisfies the exact trace tower of Theorem~\ref{thm:real-tower}. Notice that~\eqref{eq:rem-lattice} thins the $(e_3, e_4)$ lattice by a factor of $128\times$ for even $N$ (and $32\times$ for odd $N$).
+
+\begin{theorem}[Beyond-Rayleigh and Beyond-Mod-24 Quartic ($r = 4$) Equiangular Line Bounds]
+\label{thm:quartic}
+Combining Proposition~\ref{prop:tools}, exact quartic real-rootedness, the $2$-adic Newton lattice~\eqref{eq:rem-lattice}, and Theorem~\ref{thm:real-tower} yields the following unconditional finite-dimensional exclusions, each strictly passing both $F_\mu > 0$ and $E_\mu > 0$:
+\begin{enumerate}
+  \item \textbf{Icosahedral angle $\alpha = 1/\sqrt{5}$ ($D_5$, $\mu = 1 + \sqrt{5}$, $Q_5(y) = y^2 - 2y - 4$) at $d = 6$:}
+  At $d = 6$, $N_0 = 8$ ($\ell = 2, r = 4, S_1 = 4, S_2 = 40, e_1 = 4, e_2 = -12$), both $F_\mu = 144 > 0$ and $E_\mu > 0$ pass strictly, and higher multiplicities $\ell' \in \{3, 4\}$ fail. Exactly three integer quartics have four real roots $\le 1 + \sqrt{5}$: $(e_3, e_4) \in \{(-73, -84),\; (-72, -81),\; (-71, -78)\}$. The unique candidate surviving $\Tr(A^3) \equiv 8^3 \pmod{12}$---and even $\pmod{24}$!---is $(e_3, e_4) = (-72, -81)$, corresponding to
+  \[
+    f(x) \;=\; x^4 - 4x^3 - 12x^2 + 72x - 81 \;=\; (x - 3)^2(x^2 + 2x - 9)
+  \]
+  (roots $\{3, 3, -1 + \sqrt{10}, -1 - \sqrt{10}\} \subset (-\infty, 1 + \sqrt{5}]$). However, $e_4 = -81 \not\equiv 0 \pmod{16}$ violates~\eqref{eq:rem-lattice} (equivalently $\Tr(A^4) - 8^4 = -3{,}388 \equiv 4 \not\equiv 0 \pmod{64}$, violating Theorem~\ref{thm:real-tower}(1)), proving
+  \[
+    N_{1/\sqrt{5}}(6) \;\le\; 7.
+  \]
+  \item \textbf{Cubic Chebyshev angle $D_7$ ($\alpha = 1/(\csc(\pi/14) - 1)$, $Q_7(y) = y^3 - 4y^2 - 4y + 8$) at $d = 14$:}
+  At $d = 14$, $N_0 = 19$ ($\ell = 5, r = 4, S_1 = -1, S_2 = 241, e_1 = -1, e_2 = -120$), both $F_\mu = 963 > 0$ and $E_\mu > 0$ pass strictly and $\ell' = 6$ fails. There is a unique real-rooted integer quartic $(e_3, e_4) = (-658, -1032)$ ($\Delta_4 = 7{,}088$), which violates both $4 \mid e_3$ ($-658 \equiv 2 \pmod 4$) and $\Tr(A^3) \equiv 19^3 \pmod{12}$ ($-8{,}754 \equiv 6 \pmod{12}$), proving $N_{\alpha(D_7, 1)}(14) \le 18$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the full details for $D_5$ at $d = 6, N_0 = 8$ ($T_1 = 2, T_2 = 12, T_3 = 32, T_4 = 112$); the $D_7$ case ($d = 14, N_0 = 19$) is certified identically by our zero-float rational verifier and Lean~4. For $N_0 = 8$, $\ell' = 4$ gives $r' = 0$ and $S_2 = 64 - 48 = 16 \neq 0$, impossible; $\ell' = 3$ gives $r' = 2$, $S_1 = 2$, $S_2 = 28$, $e_1 = 2$, $e_2 = -12$, whose quadratic $x^2 - 2x - 12$ evaluates at $\mu = 1 + \sqrt{5}$ to $(6 + 2\sqrt{5}) - (2 + 2\sqrt{5}) - 12 = -8 < 0$ (so its largest root $1 + \sqrt{13} > 1 + \sqrt{5}$), impossible (Lean~4: \texttt{d5\_d6\_n8\_cs\_and\_higher\_ell}). Thus any realization at $N_0 = 8$ has exact multiplicity $\ell = 2$ and $r = 4$, with $e_1 = 4, e_2 = -12$. The derivative discriminant $\disc(f') = -432 e_3^2 - 27{,}648 e_3 + 304{,}128$ is strictly negative for all $e_3 \le -75$ (Lean~4: \texttt{d5\_d6\_n8\_deriv\_disc\_lower}), while $f'(\mu) \ge 0$ forces $e_3 \le 4\mu^3 - 12\mu^2 - 24\mu < -67$, confining $e_3 \in [-74, -68]$. For each $e_3 \in [-74, -68]$, the exact rational box $e_4 \in [\lceil -(\mu^4 - 4\mu^3 - 12\mu^2 - e_3\mu) \rceil,\; \lfloor (6144 + 64 e_3)/64 \rfloor]$ contains only three pairs with $\Delta_4 \ge 0$: $(-73, -84)$ ($\Delta_4 = 229$), $(-72, -81)$ ($\Delta_4 = 0$), and $(-71, -78)$ ($\Delta_4 = 2{,}597$). The first and third fail both $8 \mid e_3$ and $\Tr(A^3) \equiv 8^3 \pmod{12}$ (Lean~4: \texttt{d5\_d6\_n8\_other\_two\_cands\_killed}); the second factors as $(x-3)^2(x^2+2x-9)$ and passes $\Tr(A^3) - 8^3 = -456 \equiv 0 \pmod{24}$, yet fails both $16 \mid e_4$ ($-81$ is odd) and $64 \mid (\Tr(A^4) - 8^4)$ ($-3{,}388 \equiv 4 \pmod{64}$, Lean~4: \texttt{d5\_d6\_n8\_unique\_mod24\_survivor\_killed}). By Proposition~\ref{prop:tools}(1), $N_{1/\sqrt{5}}(6) \le 7$.
+
+For $D_7$ at $d = 14, N_0 = 19$ ($Q_7(y) = y^3 - 4y^2 - 4y + 8$, $T_1 = 4, T_2 = 24, T_3 = 88$, $\mu_7 = \csc(\pi/14) \in (4.49395, 4.49396)$), higher multiplicity $\ell' = 6$ gives $r' = 1$, $S_1 = 19 - 24 = -5$, and $S_2 = 361 - 144 = 217 \neq (-5)^2$, impossible. Thus $\ell = 5$, $r = 4$, $e_1 = S_1 = -1$, $S_2 = 241$, and $e_2 = (1 - 241)/2 = -120$. The derivative discriminant $\disc(f') = -432 e_3^2 + 51{,}948 e_3 + 221{,}702{,}400 \ge 0$ forces $e_3 \ge -659$, while $f'(\mu_7) = 4\mu_7^3 + 3\mu_7^2 - 240\mu_7 - e_3 \ge 0$ forces $e_3 \le -655$. Scanning the five integers $e_3 \in [-659, -655]$ over the exact box $e_4 \in [\lceil -(\mu_7^4 + \mu_7^3 - 120\mu_7^2 - e_3\mu_7)\rceil,\; \lfloor (16\cdot 120^2 + 16\cdot 120 - 16 e_3 + 3)/64 \rfloor]$ leaves a single pair with $\Delta_4 \ge 0$, namely $(e_3, e_4) = (-658, -1032)$ ($\Delta_4 = 7{,}088$). Since $-658 \equiv 2 \not\equiv 0 \pmod 4$, this candidate violates~\eqref{eq:rem-lattice} (and also $\Tr(A^3) - 19^3 = 5\cdot 88 + ((-1)^3 - 3(-1)(-120) + 3(-658)) - 19^3 = -8{,}754 \equiv 6 \not\equiv 0 \pmod{12}$; Lean~4: \texttt{d7\_d14\_n19\_quartic\_kill}), proving $N_{\alpha(D_7,1)}(14) \le 18$.
+\end{proof}
+
+\section{Summary of Arithmetic Laws, Verification, and Open Problems}
+\label{sec:summary}
+
+Table~\ref{tab:summary} summarizes the unified $p$-adic Newton polygons and trace towers across $\mu_2$, $\mu_4$, and $\mu_p$, and Figure~\ref{fig:main} visualizes the three main themes of the paper: (a) the exact Newton polygons highlighting the antisymmetry-driven slope-$1/3$ break in Eisenstein matrices, (b) the exact $p$-adic trace-tower valuations for $k = 3, \dots, 24$ highlighting the Witt $2^a$ spikes and the Gaussian $k = 4$ crossover, and (c) the $(e_3, e_4)$ quartic-lattice kill of the unique mod-$24$ survivor $(-72, -81)$ for $D_5$ at $d = 6, N_0 = 8$.
+
+\begin{table}[t]
+\centering
+\caption{Unified $p$-adic Newton polygons and exact trace-tower laws across real ($\mu_2$), Gaussian ($\mu_4$), Eisenstein ($\mu_3$), and general odd-prime cyclotomic ($\mu_p$) Hermitian shifted Seidel matrices.}
+\label{tab:summary}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Family & Ring / Prime $\pi$ & $B \bmod \pi$ & Newton Polygon ($p_q \mid N$) & Newton Polygon ($p_q \nmid N$) & Trace Valuation $v_{p_q}(\Tr(A^k)-N^k)$ ($k \ge 3$) \\
+\midrule
+Real $\mu_2$ & $\Z$, $\pi = 2$ & Symm.\ ($\F_2$) & All $N$ roots: $v_2 \ge 1$ & $1$ unit ($\equiv N \bmod 4$); $N{-}1$: $v_2 \ge 1$ & Even: $k + 2\cdot\mathbf{1}_{k=2^a}$; Odd: $2 + v_2(k)$ (exact $\forall k$) \\
+Gaussian $\mu_4$ & $\Z[i]$, $\pi = 1-i$ & Symm.\ ($\F_2$) & All $N$ roots: $v_2 \ge 1/2$ & $1$ unit; $N{-}1$: $v_2 \ge 1/2$ & Even: $\lfloor k/2\rfloor{+}1{+}\mathbf{1}_{k=2^a}$; Odd: $1$ / $3$ ($k{=}4$) / $2{+}v_2(k)$ \\
+Eisenstein $\mu_3$ & $\Z[\omega]$, $\pi = 1-\omega$ & Antisymm.\ ($\F_3$) & $v_3 \ge 1/3$, defect $\le 1/2$ & $1$ unit; $N{-}1$: $v_3 \ge 1/2$ & $3\mid N$: $\lfloor k/3\rfloor{+}1$; $3\nmid N$: $1 + v_3(k)$ (exact $\forall k$) \\
+Cyclotomic $\mu_p$ & $\Z[\zeta_p]$, $\pi = 1-\zeta_p$ & Antisymm.\ ($\F_p$) & $v_{\pi_+} \ge 1/3$, defect $\le 1/2$ & $1$ unit; $N{-}1$: $v_{\pi_+} \ge 1/2$ & $v_{\pi_+}(e_j(A)) \ge \lceil(j-1)/2\rceil$ ($\forall N, j$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_seidel_newton.pdf}
+\caption{Visual summary of Theorems~\ref{thm:newton}--\ref{thm:quartic}.
+\textbf{(a)} Lower $p$-adic Newton polygons at $N = 6$ for real $\mu_2$, Gaussian $\mu_4$, and Eisenstein $\mu_3$ shifted Seidel matrices, highlighting the mod-$3$ antisymmetry break at $(3, 1)$ creating the slope-$1/3$ segment.
+\textbf{(b)} Exact trace-tower valuations $v_p(\gcd(\Tr(A^k) - N^k))$ ($k = 3, \dots, 24$), displaying the real even-$N$ Witt $2^a$ spikes ($+2$ locked parity) and the Gaussian odd-$N$ crossover dip at $k = 4$.
+\textbf{(c)} Beyond-mod-$24$ quartic ($r = 4$) obstruction on the icosahedral angle $D_5$ ($\alpha = 1/\sqrt{5}$, $d = 6, N_0 = 8$): the unique mod-$24$ survivor $(-72, -81)$ misses the $2$-adic Newton lattice $8\Z \times 16\Z$, proving $N_{1/\sqrt{5}}(6) \le 7$.}
+\label{fig:main}
+\end{figure}
+
+Our companion stdlib verifier \texttt{scripts/verify\_seidel\_newton.py} passes its own AST audit ($0$ float literals, $0$ \texttt{float()} calls, $0$ \texttt{ast.Div} operators) with $14{,}670$ exact integer/rational assertions across all $1{,}024$ real $5 \times 5$ and $64$ real $4 \times 4$ matrices, Newton polygons over $\Z, \Z[i], \Z[\omega], \Z[\zeta_5]$, all real and complex trace towers and Book witnesses, and both quartic obstructions of Theorem~\ref{thm:quartic}, backed by $6/6$ adversarial \texttt{pytest} tests and $36/36$ choice-free Lean~4.36.0 theorems.
+
+\paragraph{Open Problems.}
+\begin{enumerate}
+  \item \textbf{All-$k$ analytical sharpness for $3 \mid N$ Eisenstein and even-$N$ Gaussian trace towers:} Theorem~\ref{thm:complex-tower} proves the universal lower bounds $v_3 \ge \lfloor k/3 \rfloor + 1$ ($3 \mid N$ Eisenstein) and $v_2 \ge \lfloor k/2 \rfloor + 1 + \mathbf{1}_{k=2^a}$ ($2 \mid N$ Gaussian) for all $k \ge 3$, and verifies exact equality up to $k = 60$ and $k = 16$ respectively. Can one prove analytical all-$k$ sharpness for these two complex families by constructing a complex analogue of the disjoint path family $M_t = P_{2t+1} \sqcup P_{2t-1}$?
+  \item \textbf{Higher-order Greaves--Yatsyna congruence classes over $\Z[i]$ and $\Z[\omega]$:} Greaves and Yatsyna~\cite{GreavesYatsyna2019} and Greaves and Phan~\cite{GreavesPhan2024} counted the exact number of congruence classes of real Seidel characteristic polynomials modulo $2^e$ ($2^{\binom{e-2}{2}}$ for even $N$, $2^{\binom{e-2}{2}+1}$ for odd $N$). What is the analogous exact count of congruence classes of $\chi_A(x) \pmod{2^e}$ over $\mathcal{S}_N(\mu_4)$ and $\chi_A(x) \pmod{3^e}$ over $\mathcal{S}_N(\mu_3)$?
+  \item \textbf{Composite root-of-unity phases $\mu_6$ and $\mu_{2p}$:} When $q = 6$, $\Z[\zeta_6] = \Z[\omega]$ has unramified prime $2$ and ramified prime $3$, mixing both real $\mu_2$ and Eisenstein $\mu_3$ phases. Determining the joint $(2, 3)$-adic Newton constraints for $\mathcal{S}_N(\mu_6)$ would directly inform complex equiangular line bounds in $\C^d$ at sixth-root phases~\cite{GreavesSudaWajima2022}.
+\end{enumerate}
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\end{document}

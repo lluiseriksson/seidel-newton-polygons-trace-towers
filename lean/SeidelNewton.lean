@@ -1,0 +1,4 @@
+import SeidelNewton.WalkParityAndNewton
+import SeidelNewton.TraceTowerCore
+import SeidelNewton.SharpnessWitnesses
+import SeidelNewton.QuarticObstructions
